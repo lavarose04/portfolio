@@ -24,7 +24,7 @@
  -webkit-backdrop-filter:blur(20px) saturate(1.2);
  backdrop-filter:blur(20px) saturate(1.2);
  color:var(--tab-ink);
- font-family:"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+ font-family:var(--font-sans);
  vertical-align:middle;
 }
 :is(.glass-tabs,#year-filters,#type-filters).glass-tabs>:is(a,button){
@@ -63,8 +63,8 @@
  box-shadow:none;
 }
 :is(.glass-tabs,#year-filters,#type-filters).glass-tabs>:is(a,button):focus-visible{
- outline:2px solid var(--tab-focus);
- outline-offset:-3px;
+ outline:2px solid var(--ink);
+ outline-offset:3px;
 }
 :is(.glass-tabs,#year-filters,#type-filters).glass-tabs>button:disabled{opacity:.35;cursor:default;background:transparent}
 .glass-tabs span,.glass-tabs small{color:inherit}

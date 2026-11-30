@@ -1,0 +1,63 @@
+/* Final corrections only: no new typefaces, colors or orbit coordinates. */
+#project-detail .detail-heading h1.optical-title{margin-left:0;text-indent:-.45em}
+#project-detail.typeface-detail>.typeface-heading{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;text-align:left;gap:12px}
+.work-card-caption h3 .chinese-name,#project-detail .detail-heading h1 .chinese-name{display:inline-block;font:inherit;line-height:inherit;letter-spacing:inherit;margin:0;white-space:nowrap;text-indent:0;vertical-align:baseline}
+.utopia-player{background:transparent}
+.utopia-player video{object-fit:cover}
+#project-detail .lost-intro-video{display:block;width:100%;height:auto;aspect-ratio:1920/824;object-fit:cover;object-position:center;background:transparent}
+#project-detail.poti-detail>.detail-heading{margin-bottom:8px}
+#project-detail.poti-detail .poti-wordmark{margin-top:14px;margin-bottom:0}
+#project-detail.poti-detail>.project-supplied-image:first-of-type{margin-top:12px}
+.spring-details-grid{max-width:var(--text-column);margin:40px auto}
+.spring-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+#project-detail .spring-detail-grid .book-photo{min-width:0;margin:0}
+#project-detail .spring-detail-grid .book-photo-open{display:block;width:100%;aspect-ratio:4/3}
+#project-detail .spring-detail-grid .book-photo img{display:block;width:100%;height:100%;object-fit:contain}
+.spring-details-hint{font-size:12px;color:var(--muted);margin-top:14px}
+.flow-zoom-hint{font-size:inherit;color:var(--muted)}
+#home.hero-track{height:125svh}
+@media(min-width:701px){#about.about-section{padding-top:112px}}
+#project-detail .book-detail-links{display:flex;justify-content:space-between;gap:16px}
+#project-detail .book-detail-links>a:first-child{text-align:left;margin-right:auto}
+#project-detail .book-detail-links>a:last-child{text-align:right;margin-left:auto}
+@media(max-width:700px){
+ #about.about-section{padding-top:72px}
+ .spring-details-grid{margin-block:30px}
+ .spring-detail-grid{gap:16px}
+}
+
+/* The final five details form one flush album rectangle. */
+.spring-detail-mosaic{margin-top:16px}
+.spring-detail-mosaic .spring-detail-grid{gap:16px}
+#project-detail .spring-detail-mosaic .book-photo-open{position:relative;height:100%;overflow:hidden}
+#project-detail .spring-detail-mosaic .book-photo img{position:absolute;inset:0;object-fit:cover}
+.spring-detail-lower{margin-top:16px;grid-template-columns:.85fr 1fr;grid-template-rows:1fr 1fr;align-items:stretch}
+.spring-detail-lower>.book-photo:first-child{grid-column:1;grid-row:1/3}
+.spring-detail-lower>.book-photo:not(:first-child){grid-column:2}
+#project-detail .spring-detail-lower .book-photo-open{aspect-ratio:16/10}
+#project-detail .spring-detail-lower>.book-photo:first-child .book-photo-open{aspect-ratio:auto}
+@media(max-width:640px){
+ .spring-detail-mosaic .spring-detail-grid{grid-template-columns:1fr;grid-template-rows:auto}
+ #project-detail .spring-detail-mosaic .book-photo-open{height:auto}
+ .spring-detail-lower>.book-photo:first-child,.spring-detail-lower>.book-photo:not(:first-child){grid-column:auto;grid-row:auto}
+ #project-detail .spring-detail-lower .book-photo-open{aspect-ratio:4/3}
+ #project-detail .spring-detail-lower>.book-photo:first-child .book-photo-open{aspect-ratio:3/4}
+}
+
+/* Stable footer width keeps the view controls still as the current work changes. */
+.hero-bottom>.counter{display:flex;align-items:baseline;justify-content:flex-end;gap:8px;width:clamp(210px,28vw,360px);max-width:100%;min-width:0}
+.counter-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:400;letter-spacing:0;color:var(--color-muted)}
+.counter-dot{color:var(--color-muted);flex:none;letter-spacing:0}
+.counter-value{flex:none;font-variant-numeric:tabular-nums}
+@media(max-width:700px){
+ .hero-bottom>.counter{width:auto}
+ .counter-title,.counter-dot{display:none}
+}
+@media(min-width:701px){
+ .hero-bottom>.counter{height:18px;line-height:18px;align-items:center}
+ .counter-title{line-height:18px}
+}
+
+/* Direct manipulation has no CSS transform lag; the existing scene is unchanged. */
+.hero .book,.hero .book-field,.hero .work-pixels{transition:none}
+.hero:not(.is-timeline){touch-action:pan-y pinch-zoom}

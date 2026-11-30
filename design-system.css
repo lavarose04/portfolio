@@ -1,0 +1,34 @@
+@font-face{font-family:Geist;src:url('fonts/Geist-italic-variable.woff2?v=20261129system2') format('woff2');font-style:italic;font-weight:100 900;font-display:swap}
+@font-face{font-family:Geist;src:url('fonts/Geist-variable.woff2?v=20261129system2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+@font-face{font-family:'Noto Sans SC';src:url('fonts/NotoSansSC-site-variable.woff2?v=20261129system2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+:root,.book-theme,.book-page{--color-ink:#181818;--color-muted:#6a6a6a;--ink:var(--color-ink);--body:var(--color-ink);--muted:var(--color-muted);--font-sans:Geist,'PingFang SC','Noto Sans SC',sans-serif;--text-column:660px;font-family:var(--font-sans);font-variant-numeric:tabular-nums}
+body,input,textarea,select{font-family:var(--font-sans)}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.hero-copy #hero-title,.hero-copy #hero-title>.kinetic-title,#project-detail .detail-heading h1{letter-spacing:-.025em}
+.header-note,.eyebrow,.timeline-month-label,.next-project-label{letter-spacing:.1em}
+#project-detail p.project-reading-copy{line-height:1.8;margin-bottom:1.1em}
+#project-detail .book-body,#project-detail .detail-description{max-width:var(--text-column)}
+#project-detail .book-body{line-height:1.8}
+#project-detail .book-body p{margin-bottom:1.1em}
+.media-edge{position:relative}
+.media-edge::after{content:'';position:absolute;inset:0;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(24,24,24,.06);z-index:2}
+.media-image-edge{outline:1px solid rgba(24,24,24,.06);outline-offset:-1px}
+.book-carousel-hint,.scene-pan-hint,.scene-hint{transition:opacity 240ms cubic-bezier(.22,1,.36,1)}
+.gallery-hint-dismissed{opacity:0}
+:where(a,button,input,textarea,select,[tabindex]):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+a:focus-visible,button:focus-visible,.book:focus-visible,.hero .book:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.photo-viewer :is(a,button,[tabindex]):focus-visible{outline-color:#f5f4ee}
+.email-feedback{display:grid;min-width:0;line-height:1.5}
+.email-feedback>span{grid-area:1/1;transition:opacity 180ms cubic-bezier(.22,1,.36,1)}
+.email-success{opacity:0;justify-self:center}
+.email-copy-icon{transition:opacity 180ms cubic-bezier(.22,1,.36,1)}
+.email-copy.is-copied .email-address,.email-copy.is-copied .email-copy-icon{opacity:0}
+.email-copy.is-copied .email-success{opacity:1}
+.resume-download{display:inline-flex;align-items:center;min-height:44px;font-size:12px;line-height:1.5;border-bottom:1px solid var(--line);margin-top:12px}
+.resume-download[aria-disabled=true]{opacity:.55;cursor:default}
+@media(prefers-reduced-motion:reduce){.book-carousel-hint,.scene-pan-hint,.scene-hint,.email-feedback>span,.email-copy-icon{transition:none}}
+#project-detail .book-body,#project-detail .detail-description p{font-size:16px;letter-spacing:.02em}
+@media(max-width:700px){#project-detail .book-body,#project-detail .detail-description p{font-size:14px}}
+.glass-tabs:has(>:focus-visible){overflow:visible}
+#project-detail .ip-making-gallery :focus-visible{outline-color:var(--paper)}

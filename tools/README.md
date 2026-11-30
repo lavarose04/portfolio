@@ -10,3 +10,10 @@ Run commands from the repository root. Do not publish this directory until the u
 Update the inventory and project records when adding projects. Recapture snapshots after changing case markup. Keep generated `project-*.html`, `media/`, `media-manifest.js`, `media-runtime.js` and `project-routing.js` together when preparing a later approved publication. Original image files remain the source for explicit full-resolution viewing.
 
 QA evidence and the local audit report are in `output/impeccable-fixes-20261125/`.
+
+## Shared design-system assets
+
+- `fonts/` contains local Geist normal/italic and a current-copy Noto Sans SC subset, with OFL licenses. See `fonts/README.md` before adding Chinese copy.
+- `image-sizes.js` records image/video intrinsic sizes for pre-layout reservation; keep it updated when adding assets.
+- Case pages run the original shared scripts as one deferred bundle to avoid exposing intermediate hydration layouts. After editing those sources, run `python3 previews/orbit-polish/tools/build-project-runtime.py`, recapture `page-snapshots.json`, then run `build-pages.py`. The original execution order is in `project-runtime-sources.json`.
+- The resume is available at `assets/resume.pdf`. Keep the original uploaded PDF bytes, the `download` attribute, and a new cache version when replacing it.

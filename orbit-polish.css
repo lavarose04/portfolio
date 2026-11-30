@@ -1,7 +1,7 @@
 /* Preview only: preserve the editorial system and existing interactions. */
 :root{--orbit-shadow:drop-shadow(0 12px 18px #24272012);--control-edge:rgba(36,39,32,.08)}
 .hero .hero-copy{top:128px}
-.hero .book,.hero .book:hover{filter:saturate(var(--orbit-saturation,1)) blur(var(--orbit-blur,0px)) var(--orbit-shadow)}
+.hero .book,.hero .book:hover{filter:var(--orbit-shadow)}
 .header nav{gap:32px}
 .header nav a{display:inline-flex;align-items:baseline;gap:5px}
 .header nav a span{margin-left:0;font-size:9px;letter-spacing:.04em;color:var(--muted)}

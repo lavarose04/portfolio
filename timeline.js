@@ -3,7 +3,7 @@
  const hero=document.querySelector('.hero'),panel=document.querySelector('.home-timeline');
  const viewport=panel.querySelector('.timeline-viewport'),axis=panel.querySelector('.timeline-axis'),navigation=panel.querySelector('.timeline-years'),toggle=document.querySelector('#timeline');
  const projects=window.portfolioProjects.filter(p=>p.isReal).slice().sort((a,b)=>b.year-a.year||(b.month||0)-(a.month||0));
- const years=[...new Set([2026,2025,2024,...projects.map(p=>p.year)])].sort((a,b)=>b-a),anchors=new Map(),date=window.formatProjectDate;
+ const years=[...new Set(projects.map(p=>p.year))].sort((a,b)=>b-a),anchors=new Map(),date=window.formatProjectDate;
  function addYear(year,label){
   const section=document.createElement('section');section.className='timeline-year';section.dataset.year=year;
   const heading=document.createElement('h3');heading.textContent=label;section.append(heading);axis.append(section);anchors.set(String(year),section);
@@ -25,49 +25,76 @@
    }months.append(group);
   }
  }
- const earlier=addYear('earlier','更早');earlier.classList.add('timeline-earlier');const note=document.createElement('p');note.textContent='更早的作品，陆续整理中。';earlier.append(note);
- function syncYear(){let active=String(years[0]);for(const [key,element] of anchors){if(element.offsetLeft<=viewport.scrollLeft+viewport.clientWidth*.2)active=key}navigation.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.year===active)))}
+ function syncYear(){let active=String(years[0]);for(const [key,element] of anchors){if(element.offsetLeft<=viewport.scrollLeft+viewport.clientWidth*.2)active=key}navigation.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.year===active)));
+  if(hero.classList.contains('is-timeline')){
+   const view=viewport.getBoundingClientRect();
+   const first=[...panel.querySelectorAll('.timeline-work')].find(link=>{const r=link.getBoundingClientRect();return r.right>view.left+24&&r.left<view.right});
+   const focused=document.activeElement.closest?.('.timeline-work');
+   const r=focused?.getBoundingClientRect();
+   const current=focused&&viewport.contains(focused)&&r.right>view.left&&r.left<view.right?focused:first;
+   window.portfolioCounter.set(current?.dataset.projectId,'timeline');
+  }
+ }
  let entrance=[],entranceRun=0;
+ const motion=window.portfolioMotion;
+ const scene=[...document.querySelectorAll('.book-field,.hero-copy,.category-labels,.work-pixels,.planet-ring,.planet-ring-moon')];
  function clearEntrance(){
   entranceRun++;entrance.forEach(a=>a.cancel());entrance=[];
+  hero.classList.remove('is-scene-leaving');scene.forEach(node=>node.inert=hero.classList.contains('is-timeline'));
+  panel.style.removeProperty('opacity');
+  panel.querySelectorAll('.timeline-work').forEach(link=>{link.style.removeProperty('transform');link.style.removeProperty('transform-origin');link.style.removeProperty('opacity')});
+  panel.hidden=!hero.classList.contains('is-timeline');
  }
+ const animate=(element,keyframes,extra={})=>{
+  const animation=element.animate(keyframes,{duration:motion.duration,easing:motion.easing,...extra});entrance.push(animation);return animation;
+ };
+ const finish=()=>{const run=entranceRun;Promise.allSettled(entrance.map(a=>a.finished)).then(()=>{if(run===entranceRun)clearEntrance()})};
  toggle.addEventListener('click',()=>{
   if(hero.classList.contains('is-timeline'))return;
-  clearEntrance();
-  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const origins=new Map([...document.querySelectorAll('.book')].map(book=>[book.dataset.projectId,(book.querySelector('img,svg')||book).getBoundingClientRect()]));
-  panel.hidden=false;hero.classList.add('is-timeline');toggle.setAttribute('aria-pressed','true');
+  const opacity=panel.hidden?0:Number(getComputedStyle(panel).opacity);
+  const sceneOpacity=new Map(scene.map(node=>[node,Number(getComputedStyle(node).opacity)]));
+  if(!panel.hidden&&opacity>.5)panel.querySelectorAll('.timeline-work').forEach(link=>origins.set(link.dataset.projectId,link.querySelector('img').getBoundingClientRect()));
+  // Read animated coordinates before cancelling an interrupted transition.
+  clearEntrance();panel.hidden=false;hero.classList.add('is-timeline');scene.forEach(node=>node.inert=true);toggle.setAttribute('aria-pressed','true');
   document.querySelectorAll('#scatter,#gather').forEach(b=>b.setAttribute('aria-pressed','false'));
   document.querySelector('.project-preview')?.setAttribute('hidden','');
   viewport.scrollLeft=0;syncYear();
-  if(reduced)return;
-  const heroRect=hero.getBoundingClientRect(),viewRect=viewport.getBoundingClientRect();
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  hero.classList.add('is-scene-leaving');
+  scene.forEach(node=>animate(node,[{opacity:sceneOpacity.get(node)},{opacity:0}]));
+  const viewRect=viewport.getBoundingClientRect();
   const destinations=[...panel.querySelectorAll('.timeline-work')].map(link=>({link,image:link.querySelector('img'),rect:link.querySelector('img').getBoundingClientRect()}));
-  entrance.push(panel.animate([{opacity:0},{opacity:1}],{duration:320,easing:'cubic-bezier(.22,1,.36,1)'}));
+  animate(panel,[{opacity},{opacity:1}]);
   destinations.forEach(({link,image,rect})=>{
    if(rect.right<viewRect.left||rect.left>viewRect.right)return;
    const origin=origins.get(link.dataset.projectId);
-   if(!origin||!origin.width||!origin.height){entrance.push(link.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.2,.65,.3,1)'}));return;}
-   // Animate the final node itself: no duplicate image or end-of-flight swap.
+   if(!origin||!origin.width||!origin.height){animate(link,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}]);return;}
    const box=link.getBoundingClientRect();
    const pivot=`${rect.left+rect.width/2-box.left}px ${rect.top+rect.height/2-box.top}px`;
-   const dx=origin.left+origin.width/2-rect.left-rect.width/2;
-   const dy=origin.top+origin.height/2-rect.top-rect.height/2;
-   entrance.push(link.animate([
-    {transform:`translate(${dx}px,${dy}px) scale(${origin.width/rect.width},${origin.height/rect.height})`,transformOrigin:pivot},
-    {transform:'none',transformOrigin:pivot}
-   ],{duration:420,easing:'cubic-bezier(.2,.65,.3,1)'}));
-  });
-  const run=entranceRun;
-  Promise.allSettled(entrance.map(a=>a.finished)).then(()=>{if(run===entranceRun)clearEntrance()});
+   const dx=origin.left+origin.width/2-rect.left-rect.width/2,dy=origin.top+origin.height/2-rect.top-rect.height/2;
+   animate(link,[{transform:`translate(${dx}px,${dy}px) scale(${origin.width/rect.width},${origin.height/rect.height})`,transformOrigin:pivot},{transform:'none',transformOrigin:pivot}]);
+  });finish();
  });
  viewport.addEventListener('scroll',syncYear,{passive:true});
- document.querySelectorAll('#scatter,#gather,a[href="#home"]').forEach(b=>b.addEventListener('click',()=>{
-  clearEntrance();panel.hidden=true;hero.classList.remove('is-timeline');toggle.setAttribute('aria-pressed','false');
+ for(const event of ['pointerover','focusin'])viewport.addEventListener(event,e=>{const link=e.target.closest('.timeline-work');if(link)window.portfolioCounter.set(link.dataset.projectId,'timeline')});
+ document.querySelectorAll('#scatter,#gather,a[href="#home"]').forEach(button=>button.addEventListener('click',()=>{
+  if(panel.hidden&&!hero.classList.contains('is-timeline'))return;
+  const opacity=Number(getComputedStyle(panel).opacity);
+  const sceneOpacity=new Map(scene.map(node=>[node,hero.classList.contains('is-scene-leaving')?Number(getComputedStyle(node).opacity):0]));
+  const frozen=[...panel.querySelectorAll('.timeline-work')].map(link=>({link,transform:getComputedStyle(link).transform,origin:getComputedStyle(link).transformOrigin}));
+  clearEntrance();hero.classList.remove('is-timeline');scene.forEach(node=>node.inert=false);toggle.setAttribute('aria-pressed','false');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){panel.hidden=true;return;}
+  // Retain the current flight positions while the old panel fades away.
+  panel.hidden=false;frozen.forEach(({link,transform,origin})=>{link.style.transform=transform;link.style.transformOrigin=origin});
+  animate(panel,[{opacity},{opacity:0}],{fill:'forwards'});
+  scene.forEach(node=>{
+   const isRing=node.matches('.planet-ring,.planet-ring-moon');
+   const targetOpacity=node.matches('.category-labels')?(button.id==='gather'?1:0):isRing?(button.id==='gather'?0:1):1;
+   animate(node,[{opacity:sceneOpacity.get(node)},{opacity:targetOpacity}]);
+  });finish();
  }));
- viewport.addEventListener('pointerdown',clearEntrance);
- viewport.addEventListener('wheel',clearEntrance,{passive:true});
- viewport.addEventListener('keydown',clearEntrance);
+
  addEventListener('resize',clearEntrance);
  matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',clearEntrance);
  let drag=null,suppressUntil=0;

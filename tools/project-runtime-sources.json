@@ -1,0 +1,20 @@
+[
+  "media-manifest.js",
+  "image-sizes.js",
+  "media-runtime.js",
+  "micro-polish.js",
+  "project-routing.js",
+  "categories.js",
+  "projects.js",
+  "gallery.js",
+  "tea-project.js",
+  "fangshan-project.js",
+  "project.js",
+  "navigation.js",
+  "preview-navigation.js",
+  "zhang-polish.js",
+  "project-standards.js",
+  "detail-refine.js",
+  "finishing.js",
+  "system-polish.js"
+]

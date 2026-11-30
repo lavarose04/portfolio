@@ -36,7 +36,7 @@ function readFilters(){const url=new URL(location.href);return {year:yearOptions
 function updateURL(year,type,replace=false){const url=new URL(location.href);url.searchParams.set('year',year);if(type==='all')url.searchParams.delete('type');else url.searchParams.set('type',type);history[replace?'replaceState':'pushState'](null,'',url)}
 function navigate(year,type){
  if(type!==selectedType)render(year,type);
- updateURL(year,type);jumpToYear(year);
+ jumpToYear(year);updateURL(selectedYear,type);
 }
 function addFilter(parent,id,label,kind){
  const existing=parent.querySelector(`button[data-${kind}="${id}"]`);
@@ -56,7 +56,7 @@ function render(year,type){
  filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.year===year)));
  typeFilters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.type===type)));
  const visible=projects.filter(p=>type==='all'||p.types.includes(type)).sort((a,b)=>b.year-a.year||(b.month||0)-(a.month||0));
- filters.querySelectorAll('button').forEach(b=>b.disabled=!visible.some(p=>b.dataset.year==='earlier'?p.year<2024:String(p.year)===b.dataset.year));
+ filters.querySelectorAll('button').forEach(b=>{const empty=!visible.some(p=>b.dataset.year==='earlier'?p.year<2024:String(p.year)===b.dataset.year);b.disabled=empty;b.hidden=empty;});
  if(results.dataset.renderedType===type&&results.children.length)return;
  results.dataset.renderedType=type;
  results.replaceChildren();
@@ -110,4 +110,4 @@ compactTypes.addEventListener('change',()=>{
  setTypeOpen(false);
  if(hadFocus){const destination=compactTypes.matches?typeToggle:typeFilters.querySelector('[aria-pressed=true]');destination?.focus({preventScroll:true});}
 });
-if(new URL(location.href).searchParams.has('year'))requestAnimationFrame(()=>jumpToYear(initial.year,true));
+if(new URL(location.href).searchParams.has('year'))requestAnimationFrame(()=>{jumpToYear(initial.year,true);updateURL(selectedYear,selectedType,true)});

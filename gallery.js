@@ -43,8 +43,9 @@ window.setupBookViewer=(options={})=>{
   viewer.querySelector('#viewer-original').href=original;
   stage.classList.remove('is-zoomed');zoom.setAttribute('aria-pressed','false');zoom.textContent='原尺寸';stage.scrollTo(0,0);
  }
- triggers.forEach((button,index)=>button.addEventListener('click',event=>{event.preventDefault();opener=button;showPhoto(options.photos?index:Number(button.dataset.photoIndex));viewer.showModal();document.body.classList.add('photo-viewer-open')}));
- viewer.querySelector('#viewer-close').addEventListener('click',()=>viewer.close());
+ triggers.forEach((button,index)=>button.addEventListener('click',event=>{event.preventDefault();opener=button;showPhoto(options.photos?index:Number(button.dataset.photoIndex));window.portfolioMotion.openDialog(viewer);document.body.classList.add('photo-viewer-open')}));
+ viewer.querySelector('#viewer-close').addEventListener('click',()=>window.portfolioMotion.closeDialog(viewer));
+ viewer.addEventListener('cancel',event=>{event.preventDefault();window.portfolioMotion.closeDialog(viewer)});
  viewer.addEventListener('close',()=>{document.body.classList.remove('photo-viewer-open');opener?.focus({preventScroll:true});});
  viewer.querySelector('#viewer-prev').addEventListener('click',()=>showPhoto(currentPhoto-1));
  viewer.querySelector('#viewer-next').addEventListener('click',()=>showPhoto(currentPhoto+1));

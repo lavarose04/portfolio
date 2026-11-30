@@ -27,7 +27,7 @@ window.renderFangshanProject=function(detail,project){
  document.title='房山好柿 — MY Portfolio';
  detail.classList.add('book-detail','fangshan-detail');
  detail.innerHTML=`<a class="work-back" href="work.html?year=2025&type=brand">←︎ 返回品牌与视觉传播</a>
- <div class="detail-heading book-heading"><p class="eyebrow">BRAND & PACKAGING / ${window.formatProjectDate(project)}</p><h1>房山好柿</h1><span class="book-heading-category">品牌设计 · 包装设计</span><div class="book-specs"><p>项目类型：包装设计课程作业</p><p>完成时间：${window.formatProjectDate(project)}</p></div></div>
+ <div class="detail-heading book-heading"><p class="eyebrow">BRAND & PACKAGING / ${window.formatProjectDate(project)}</p><h1>房山好柿</h1><span class="book-heading-category">品牌设计 · 包装设计</span><div class="book-specs"><p>项目类型：包装设计课程作业</p></div></div>
  ${figure('04-gift-box','','fangshan-hero')}
  ${copy(0,1)}
  <section class="fangshan-section" aria-labelledby="fangshan-identity">

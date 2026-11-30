@@ -1,0 +1,50 @@
+/* A restrained pass on the existing composition; artwork coordinates stay intact. */
+:root,.book-page{--ink:var(--color-ink);--body:var(--color-ink);--muted:var(--color-muted);--page-gutter:40px;--motion-ease:cubic-bezier(.22,1,.36,1);--motion-duration:550ms}
+.header{padding-inline:var(--page-gutter);background:rgba(245,244,238,.82);border-bottom:1px solid rgba(24,24,24,.07);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%)}
+.header::after{display:none}
+.header nav a{align-items:baseline}
+.header nav a span,.header .header-note,.scroll-note small{font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:400}
+.header nav a span{line-height:1.2}
+.hero-copy #hero-title,.hero-copy #hero-title>.kinetic-title{line-height:1.02;letter-spacing:-.03em}
+.hero-bottom{left:var(--page-gutter);right:var(--page-gutter)}
+.about-section{padding-inline:var(--page-gutter)}
+footer{margin-inline:var(--page-gutter)}
+.counter,.profile-professional dt,.timeline-month-label,.timeline-years button{font-variant-numeric:tabular-nums}
+.about-copy>.eyebrow{display:block;font:inherit;font-size:11px;font-weight:500;line-height:1.7;letter-spacing:.1em;margin:0 0 24px;color:var(--muted);grid-row:auto}
+.about-copy>.eyebrow .about-label-cn{color:var(--ink);font-size:14px;letter-spacing:.02em}
+.about-copy :is(.profile-bio,.profile-invitation,.profile-professional p,.profile-professional dd){line-height:1.7;letter-spacing:.02em;color:var(--ink)}
+.profile-professional section:is([aria-labelledby="profile-education"],[aria-labelledby="profile-internships"]) dl>div{grid-template-columns:150px minmax(0,1fr);column-gap:16px;align-items:baseline}
+.profile-professional dt{line-height:1.7;font-size:11px}
+.about-copy .profile-contact{margin:24px 0 0;line-height:1.7}
+#home .hero .composition-control.glass-tabs{background:rgba(248,247,244,.8);border:1px solid rgba(24,24,24,.08);-webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%)}
+.timeline-hint{font-size:11px;letter-spacing:.08em;transition:opacity var(--motion-duration) var(--motion-ease)}
+.timeline-hint.is-dismissed{opacity:0;pointer-events:none}
+.timeline-work img{transition:transform var(--motion-duration) var(--motion-ease)}
+.email-copy{appearance:none;border:0;background:none;padding:0;font:inherit;color:var(--muted);cursor:pointer;text-align:inherit;user-select:all;min-height:44px;display:inline-flex;align-items:center;overflow-wrap:anywhere}
+.email-copy:hover{color:var(--ink)}
+footer>.email-copy{grid-column:2;justify-self:center}
+.copy-toast{position:fixed;left:50%;bottom:28px;z-index:1001;max-width:calc(100vw - 48px);padding:10px 18px;border:1px solid rgba(24,24,24,.08);border-radius:100px;background:var(--paper);color:var(--ink);box-shadow:0 6px 28px #1818180a;font-size:12px;line-height:1.7;pointer-events:none;opacity:0;transform:translate(-50%,8px);transition:opacity var(--motion-duration) var(--motion-ease),transform var(--motion-duration) var(--motion-ease)}
+.copy-toast.is-visible{opacity:1;transform:translate(-50%,0)}
+.photo-viewer::backdrop{opacity:0;transition:opacity var(--motion-duration) var(--motion-ease)}
+.photo-viewer.is-visible::backdrop{opacity:1}
+@media(max-width:1100px){:root,.book-page{--page-gutter:32px}}
+@media(max-width:700px){
+ :root,.book-page{--page-gutter:24px}
+ .scroll-note{gap:8px;max-width:100%}.scroll-note>span:last-child{min-width:0}
+ .scroll-note small{max-width:220px;font-size:11px;letter-spacing:.08em;line-height:1.5}
+ .profile-professional section:is([aria-labelledby="profile-education"],[aria-labelledby="profile-internships"]) dl>div{grid-template-columns:124px minmax(0,1fr);column-gap:12px}
+ .profile-professional dt{font-size:11px;letter-spacing:0}
+ footer>.email-copy{grid-column:1;grid-row:2;justify-self:start;font-size:12px;text-align:left}
+ .copy-toast{bottom:20px}
+}
+@media(prefers-reduced-transparency:reduce){.header,#home .hero .composition-control.glass-tabs{background:var(--paper);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){.timeline-hint,.copy-toast,.photo-viewer::backdrop,.timeline-work img{transition:none}}
+
+@media(min-width:701px){.about-portrait img{margin-left:0}.about-portrait figcaption{margin-inline:0}}
+.hero:not(.is-timeline){touch-action:pan-y}
+.composition-control button{transition:transform var(--motion-duration) var(--motion-ease),opacity var(--motion-duration) var(--motion-ease)}
+.work-card-image :is(img,svg){transition:transform var(--motion-duration) var(--motion-ease)}
+
+/* Crossfade the real outgoing scene instead of removing it mid-frame. */
+.hero.is-timeline.is-scene-leaving :is(.book-field,.hero-copy,.category-labels){display:block}
+.hero.is-timeline.is-scene-leaving :is(.work-pixels,.planet-ring,.planet-ring-moon){visibility:visible}

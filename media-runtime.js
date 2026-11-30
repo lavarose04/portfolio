@@ -15,6 +15,8 @@
   let heroAssigned=false;
   template.content.querySelectorAll('img').forEach(img=>{
    const source=img.getAttribute('src'),entry=media[key(source)];
+   const dimensions=window.portfolioImageSizes?.[source];
+   if(dimensions){if(!img.hasAttribute('width'))img.setAttribute('width',dimensions[0]);if(!img.hasAttribute('height'))img.setAttribute('height',dimensions[1]);}
    const gallery=img.closest('.book-carousel');
    const below=img.getAttribute('loading')==='lazy';
    const hero=context==='orbit'||context==='detail'&&!below&&!gallery&&!heroAssigned;
@@ -28,9 +30,11 @@
    }
    img.setAttribute('decoding','async');
    img.setAttribute('loading',hero?'eager':'lazy');
-   if(hero&&context!=='orbit')img.setAttribute('fetchpriority','high');
+   if(hero)img.setAttribute('fetchpriority','high');
   });
   template.content.querySelectorAll('video').forEach(video=>{
+   const source=video.getAttribute('src')||video.querySelector('source')?.getAttribute('src'),dimensions=window.portfolioVideoSizes?.[source];
+   if(dimensions){video.setAttribute('width',dimensions[0]);video.setAttribute('height',dimensions[1]);}
    const poster=video.getAttribute('poster');if(poster)video.setAttribute('poster',asset(poster,1280));
    video.setAttribute('preload','none');
   });
@@ -41,7 +45,10 @@
    img.removeAttribute('xlink:href');
    if(context==='card'){
     img.removeAttribute('href');img.setAttribute('data-media-href',optimized);
-   }else img.setAttribute('href',optimized);
+   }else{
+    img.setAttribute('href',optimized);
+    if(context==='orbit'&&!document.querySelector(`link[rel="preload"][href="${optimized}"]`)){const link=document.createElement('link');link.rel='preload';link.as='image';link.href=optimized;link.setAttribute('fetchpriority','high');document.head.append(link);}
+   }
   });
   return template.innerHTML;
  };

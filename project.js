@@ -7,7 +7,7 @@ const projectRecords=[...window.portfolioProjects,...(window.portfolioDraftProje
 const project=projectRecords.find(p=>p.id===projectID||p.aliases?.includes(projectID));
 const detail=document.querySelector('#project-detail');
 const projectTools={
- ae:{name:'Adobe Effect（AE）'},
+ ae:{name:'After Effects'},
  jianying:{image:'jianying',viewBox:'0 0 48 48',width:48,height:48,name:'剪映'},
  ai:{image:'ai',viewBox:'100 100 824 824',width:1024,height:1024,name:'Adobe Illustrator'},
  glyphs:{image:'glyphs',viewBox:'50 50 412 412',width:512,height:512,name:'Glyphs'},
@@ -139,7 +139,7 @@ if(!project){
  <div class="spring-page-arrows"><button class="spring-page-arrow spring-page-prev" type="button" data-page-prev aria-label="上一页"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m12 4-6 6 6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="spring-page-arrow spring-page-next" type="button" data-page-next aria-label="下一页"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m8 4 6 6-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
  <div class="spring-playback"><span class="spring-page-counter" role="status" aria-live="polite" aria-label="当前页码">1 / 11</span></div>
  </section>
- <section class="book-carousel" aria-label="《春分之歌》特写滑动画廊"><div class="book-carousel-track" tabindex="0" aria-label="可左右拖动、滑动或使用左右方向键浏览特写">${Array.from({length:9},(_,i)=>photo(i+1)).join('')}</div><p class="book-carousel-hint">↔︎ 左右拖动浏览特写 · 点击查看大图</p></section>
+ <section class="spring-details-grid" aria-label="《春分之歌》细节图集"><div class="spring-detail-grid spring-detail-leading">${[1,2,3,4].map(photo).join('')}</div><div class="spring-detail-mosaic"><div class="spring-detail-grid spring-detail-upper">${[5,6].map(photo).join('')}</div><div class="spring-detail-grid spring-detail-lower">${[7,8,9].map(photo).join('')}</div></div><p class="spring-details-hint">点击图片查看细节</p></section>
  <div class="book-detail-links"><a class="work-back" href="work.html?year=${project.year}&type=book">继续浏览书籍与编辑设计 ↗︎</a><a class="work-back" href="index.html">回到首页 ↗︎</a></div>`;
  const triggers=[...detail.querySelectorAll('figure a')];
  window.setupBookViewer({label:'《春分之歌》总览与特写',triggers,photos:triggers.map(a=>({original:a.getAttribute('href'),preview:a.querySelector('img').getAttribute('src'),caption:a.querySelector('img').alt}))});

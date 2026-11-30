@@ -26,6 +26,14 @@
  document.addEventListener('pointerdown',e=>{if(!controls.contains(e.target)){pinned=false;open(false);}});
  new MutationObserver(refresh).observe(document.querySelector('#year-filters'),{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
  new MutationObserver(refresh).observe(document.querySelector('#type-filter-label'),{subtree:true,childList:true});
- addEventListener('scroll',refresh,{passive:true});addEventListener('resize',measure);
- measure();refresh();
+ function arrange(){
+  const year=controls.querySelector('.work-toolbar'),type=controls.querySelector('.work-type-toolbar');
+  const first=innerWidth>=1100?type:year,last=innerWidth>=1100?year:type;
+  if(first.nextElementSibling===last)return;
+  const active=controls.contains(document.activeElement)?document.activeElement:null;
+  controls.insertBefore(first,last);
+  if(active?.getBoundingClientRect().width)active.focus({preventScroll:true});
+ }
+ addEventListener('scroll',refresh,{passive:true});addEventListener('resize',()=>{arrange();measure()});
+ arrange();measure();refresh();
 })();
