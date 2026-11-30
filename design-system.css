@@ -32,3 +32,6 @@ a:focus-visible,button:focus-visible,.book:focus-visible,.hero .book:focus-visib
 @media(max-width:700px){#project-detail .book-body,#project-detail .detail-description p{font-size:14px}}
 .glass-tabs:has(>:focus-visible){overflow:visible}
 #project-detail .ip-making-gallery :focus-visible{outline-color:var(--paper)}
+/* These two contained craft photos remain unframed, including their side gutters. */
+#project-detail.zhang-book :is(.craft-shaped,.craft-cutouts) .media-image-edge{outline:none}
+#project-detail.zhang-book :is(.craft-shaped,.craft-cutouts) .media-edge::after{content:none;box-shadow:none}
