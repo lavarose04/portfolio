@@ -1,12 +1,13 @@
 (() => {
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const duration=550,easing='cubic-bezier(.22,1,.36,1)';
+ const tokens=getComputedStyle(document.documentElement);
+ const duration=parseFloat(tokens.getPropertyValue('--slow')),easing=tokens.getPropertyValue('--ease-inout').trim();
  // Solve the x component once per frame so JS geometry uses the same CSS curve.
  const ease=t=>{
   if(t<=0)return 0;if(t>=1)return 1;
   let lo=0,hi=1,u=t;
-  for(let i=0;i<12;i++){u=(lo+hi)/2;const x=3*(1-u)*(1-u)*u*.22+3*(1-u)*u*u*.36+u*u*u;if(x<t)lo=u;else hi=u;}
-  return 1-Math.pow(1-u,3);
+  for(let i=0;i<12;i++){u=(lo+hi)/2;const x=3*(1-u)*(1-u)*u*.65+3*(1-u)*u*u*.35+u*u*u;if(x<t)lo=u;else hi=u;}
+  return u*u*(3-2*u);
  };
  const dialogs=new WeakMap();
  const openDialog=dialog=>{

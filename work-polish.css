@@ -27,3 +27,6 @@ body.work-page .work-controls :is(#year-filters,#type-filters,.glass-tabs) butto
 
 /* The no-JS/first-paint filter geometry matches the enhanced desktop state. */
 @media(min-width:701px){.work-page .work-controls #type-filters[hidden]{display:inline-flex}}
+
+/* Keep a consistent edge around the archive tiles, regardless of the cover format. */
+.work-index .work-card-image.media-edge::after {content:none}

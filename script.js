@@ -105,10 +105,11 @@ const homeProjectIds=items.map(item=>item.project.id);
 const counterRecords={home:items.map(item=>item.project),timeline:window.portfolioProjects.filter(p=>p.isReal).slice().sort((a,b)=>b.year-a.year||(b.month||0)-(a.month||0))};
 let renderedCounter='',counterFades=[];
 const counterElement=document.querySelector('.counter'),counterTitle=document.querySelector('.counter-title');
+document.querySelector('.group-total').textContent = categories.length + ' 类 · 共 ' + counterRecords.timeline.length + ' 件作品';
 const counterSelection={home:homeProjectIds[0],timeline:null};
 window.portfolioCounter={set(id,scope='home'){
  if(!Object.hasOwn(counterRecords,scope))scope='home';
- const records=counterRecords[scope],total=records.length;
+ const records=counterRecords.timeline,total=records.length;
  if(id&&records.some(p=>p.id===id))counterSelection[scope]=id;
  const index=clamp(records.findIndex(p=>p.id===counterSelection[scope]),0,Math.max(0,total-1));
  const current=total?index+1:0;
@@ -166,17 +167,19 @@ const ringParts=['back','front'].map(side=>{
  path.setAttribute('d',side==='back'?'M -490 0 A 490 70 0 0 1 490 0':'M 490 0 A 490 70 0 0 1 -490 0');
  path.setAttribute('vector-effect','non-scaling-stroke');svg.append(path);hero.insertBefore(svg,field);return svg;
 });
-const ringMoon=document.createElement('i');ringMoon.className='planet-ring-moon';ringMoon.setAttribute('aria-hidden','true');hero.insertBefore(ringMoon,field);
+const caption=document.querySelector('.hero-caption');
+
 // Measurements run only at layout boundaries, never in a steady animation frame.
 function measureScene(){
  if(hero.classList.contains('is-timeline'))return;
  const w=hero.clientWidth,h=hero.clientHeight,mobile=w<=700;
- const top=mobile?245:280,bottom=document.querySelector('.hero-bottom').offsetTop-24;
+ const heroTop=hero.getBoundingClientRect().top;
+ const top=caption.getBoundingClientRect().bottom-heroTop+(mobile?20:26);
+ const bottom=document.querySelector('.hero-bottom').offsetTop-24;
  hero.style.setProperty('--gather-label-limit',`${bottom-24}px`);
  const orbitCompact=mobile?.82:1,stage=Math.max(160,bottom-top);
- const cy=(top+bottom)/2-h/2-(mobile?0:40),radius=Math.min(w*.34,stage*.36)*orbitCompact;
+ const cy=(top+bottom)/2-h/2,radius=Math.min(w*.34,stage*.33)*orbitCompact;
  const radiusX=Math.min(radius*(mobile?1.10:1.95),w*(mobile?.36:.39))*(mobile?1:1.09);
- const heroTop=hero.getBoundingClientRect().top;
  const labels=Object.fromEntries(categories.map(id=>[id,labelContainer.querySelector(`[data-category="${id}"]`).getBoundingClientRect()]));
  const sizes=books.map(book=>({width:book.offsetWidth,height:book.offsetHeight}));
  sceneLayout={w,h,mobile,top,bottom,stage,cy,radius,radiusX,orbitCompact,heroTop,labels,sizes};
@@ -210,9 +213,6 @@ function paint(){
  // Apply the same view transform per layer, keeping artwork/ring z-order shared.
  pixelLayer.style.transform=parallax||'none';
  ringParts.forEach(ring=>{ring.style.transform=`translate(-50%,-50%) ${parallax} translate3d(0,${cy}px,0) rotate(-16deg) scale(${ringScaleX},${ringScaleY})`;ring.style.opacity=String(ringOpacity)});
- const moonAngle=2.65-orbitAngle*.45,moonX=Math.cos(moonAngle)*490*ringScaleX,moonY=Math.sin(moonAngle)*70*ringScaleY,ringTilt=-16*Math.PI/180;
- ringMoon.style.transform=`translate(-50%,-50%) ${parallax} translate3d(${moonX*Math.cos(ringTilt)-moonY*Math.sin(ringTilt)}px,${cy+moonX*Math.sin(ringTilt)+moonY*Math.cos(ringTilt)}px,0)`;
- ringMoon.style.opacity=String(ringOpacity);ringMoon.style.zIndex=Math.sin(moonAngle)>=0?'86':'0';
  pixelLayer.style.opacity='1';
  let foregroundIndex=0,foregroundZ=-Infinity;
  books.forEach((book,i)=>{
@@ -247,7 +247,7 @@ function paint(){
   const rotatedW=Math.abs(sizes[i].width*Math.cos(radians))+Math.abs(sizes[i].height*Math.sin(radians));
   const rotatedH=Math.abs(sizes[i].width*Math.sin(radians))+Math.abs(sizes[i].height*Math.cos(radians));
   const previous=mobile?(category==='space'?['digital','book']:['digital','book'].includes(category)?['brand','ip']:[]):['book','space'].includes(category)?['brand','ip','digital']:[];
-  const cellTop=previous.length?Math.max(...previous.map(id=>labels[id].bottom-heroTop))+18:h*(mobile?.25:.34);
+  const cellTop=previous.length?Math.max(...previous.map(id=>labels[id].bottom-heroTop))+(mobile?18:40):top;
   const cellBottom=labels[category].top-heroTop-18;
   const groupScale=Math.min(v[3],limitW/Math.max(rotatedW,1),limitH/Math.max(rotatedH,1),Math.max(1,cellBottom-cellTop)/Math.max(rotatedH,1));
   const halfHeight=rotatedH*groupScale/2;
@@ -263,6 +263,8 @@ function paint(){
   });
   const displayScale=scale*blend+groupScale*p;
   book.style.transform=`translate(-50%,-50%) ${parallax} translate3d(${px*blend+v[0]*w*p}px,${(py+cy)*blend+groupY*p}px,0) rotate(${v[2]*p}deg) scale(${displayScale})`;
+  const distance=(1-depthEase)*blend;
+  book.style.filter=distance>.35 ? 'saturate(.85) brightness(1.04) blur(.35px)' : '';
   const depthOpacity=.42+.58*depthEase;
   const focusedOpacity=depthOpacity+(1-depthOpacity)*orbitEmphasis[i];
   const spotlightOpacity=1-.45*spotlight*(1-orbitEmphasis[i]);
@@ -349,7 +351,7 @@ hero.addEventListener('pointermove',event=>{
 });
 hero.addEventListener('pointerleave',()=>{hoveredCategory=null;tilt.targetX=tilt.targetY=0;startAnimation()});
 
-function fromScroll(){const distance=track.offsetHeight-hero.offsetHeight;setTarget(clamp((scrollY-track.offsetTop)/Math.max(distance,1),0,1))}
+function fromScroll(){if(innerWidth<=700)return;const distance=track.offsetHeight-hero.offsetHeight;setTarget(clamp((scrollY-track.offsetTop)/Math.max(distance,1),0,1))}
 buttons.scatter.addEventListener('click',()=>{setTarget(0);queueMicrotask(measureScene)});buttons.gather.addEventListener('click',()=>{setTarget(1);queueMicrotask(measureScene)});
 document.querySelectorAll('a[href="#home"]').forEach(a=>a.addEventListener('click',()=>setTarget(0)));
 addEventListener('scroll',fromScroll,{passive:true});addEventListener('resize',()=>{measureScene();fromScroll()});
@@ -357,7 +359,7 @@ reducedMotion.addEventListener('change',()=>{orbitVelocity=0;orbitSpeed=0;tilt.x
 const preview=document.createElement('aside');preview.className='project-preview';preview.hidden=true;preview.setAttribute('aria-hidden','true');hero.append(preview);
 function showPreview(project){preview.innerHTML=`<div><span>${project.isReal?window.designCategories.find(c=>c.id===project.primaryCategory).label+' · '+(window.formatProjectDate(project)):'作品预览 · 演示条目'}</span><strong>${project.title}</strong><small>${window.formatProjectDate(project)} · 点击查看详情</small></div>`;preview.hidden=false}
 function hidePreview(){preview.hidden=true}
-measureScene();paint();fromScroll();
+measureScene();paint();if(scrollY>0)fromScroll();
 const layoutObserver=new ResizeObserver(measureScene);
 [hero,document.querySelector('.hero-bottom'),...books,...labelContainer.children].forEach(node=>layoutObserver.observe(node));
 document.fonts?.ready.then(measureScene);

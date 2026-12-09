@@ -1,0 +1,13 @@
+:root {
+  --page-gutter: clamp(20px, 3vw, 40px);
+  --label-size: 10px;
+  --body-size: 16px;
+  --caption-size: 14px;
+  --display-size: clamp(36px, 4.5vw, 66px);
+  --text-muted: #646460;
+  --ease-out: cubic-bezier(.22,1,.36,1);
+  --ease-inout: cubic-bezier(.65,0,.35,1);
+  --quick: 160ms;
+  --medium: 320ms;
+  --slow: 640ms;
+}

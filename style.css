@@ -499,7 +499,7 @@ body.book-page{--paper:#f5f4ee;--ink:#242720;--muted:#64685f;--body:#2c2c2c;--li
 .tea-formula-body .tea-figure{max-width:250px;margin:auto}.tea-formula-body .tea-figure img{height:240px;object-fit:contain;mix-blend-mode:multiply}
 .tea-formula-body h3{margin:24px 0 8px;font-size:17px}.tea-formula-body p{margin:0 auto;max-width:310px;font-size:13px}.tea-formula-arrow{font-size:32px;color:var(--muted)}
 .tea-pattern-heading{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin-bottom:24px}.tea-pattern-heading h3{margin:0}.tea-pattern-heading p{font-size:12px;color:var(--muted);margin:0}
-.tea-patterns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.tea-patterns figure{margin:0}.tea-patterns img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.tea-patterns figcaption{display:flex;justify-content:space-between;font-size:13px;margin-top:16px}.tea-patterns figcaption span{color:var(--muted);font-size:10px}
+.tea-patterns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}.tea-patterns figure{margin:0}.tea-patterns img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain}.tea-patterns figcaption{display:flex;justify-content:space-between;font-size:13px;margin-top:16px}.tea-patterns figcaption span{color:var(--muted);font-size:10px}
 .tea-section-copy{max-width:var(--text-column);margin:-16px auto 48px}
 .tea-gift-box{max-width:800px;margin:40px auto 0}
 .tea-packaging-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;align-items:center}
@@ -975,13 +975,17 @@ html:has(.project-detail){overflow-x:clip}
 @media(prefers-reduced-motion:reduce){.work-pixels{transition:none}}
 
 /* A fine Saturn-like orbit, split around the artwork volume. */
+.hero {
+  --orbit-stroke-width: 1px;
+  --orbit-stroke-front: color-mix(in srgb, var(--ink) 52%, transparent);
+  --orbit-stroke-back: color-mix(in srgb, var(--ink) 8%, transparent);
+}
 .planet-ring{position:absolute;left:50%;top:50%;width:1000px;height:200px;overflow:visible;pointer-events:none;transform-origin:center}
-.planet-ring path{fill:none;stroke:var(--ink);stroke-width:1;stroke-opacity:.52}
+.planet-ring path{fill:none;stroke:var(--orbit-stroke-front);stroke-width:var(--orbit-stroke-width)}
 .planet-ring-back{z-index:0}
-.planet-ring-back path{stroke-opacity:.2}
+.planet-ring-back path{stroke:var(--orbit-stroke-back)}
 .planet-ring-front{z-index:85}
-.planet-ring-moon{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:var(--ink);pointer-events:none}
-.hero.is-timeline .planet-ring,.hero.is-timeline .planet-ring-moon{visibility:hidden}
+.hero.is-timeline .planet-ring{visibility:hidden}
 
 
 /* Keep the final gathered label above the mobile mode switcher. */

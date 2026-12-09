@@ -47,4 +47,4 @@ footer>.email-copy{grid-column:2;justify-self:center}
 
 /* Crossfade the real outgoing scene instead of removing it mid-frame. */
 .hero.is-timeline.is-scene-leaving :is(.book-field,.hero-copy,.category-labels){display:block}
-.hero.is-timeline.is-scene-leaving :is(.work-pixels,.planet-ring,.planet-ring-moon){visibility:visible}
+.hero.is-timeline.is-scene-leaving :is(.work-pixels,.planet-ring){visibility:visible}

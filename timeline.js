@@ -20,7 +20,7 @@
    for(const project of works){
     const link=document.createElement('a');link.className='timeline-work';link.href=window.portfolioProjectHref(project.id);link.dataset.projectId=project.id;link.setAttribute('aria-label',`${project.title}，${date(project)}，查看详情`);
     const image=document.createElement('img');image.src=window.portfolioAsset(project.image,480);image.alt=project.imageAlt||project.title;image.loading='lazy';image.draggable=false;
-    const index=projects.indexOf(project);link.style.setProperty('--work-lift',`${[20,60,8,42,28][index%5]}px`);link.style.setProperty('--work-angle',`${[-8,9,-5,7,-10][index%5]}deg`);link.append(image);
+    const index=projects.indexOf(project);link.style.setProperty('--work-lift',`${20}px`);link.style.setProperty('--work-angle',`${[-8,9,-5,7,-10][index%5]}deg`);link.append(image);
     const stamp=label.cloneNode(true);link.append(stamp);group.append(link);
    }months.append(group);
   }
@@ -37,7 +37,7 @@
  }
  let entrance=[],entranceRun=0;
  const motion=window.portfolioMotion;
- const scene=[...document.querySelectorAll('.book-field,.hero-copy,.category-labels,.work-pixels,.planet-ring,.planet-ring-moon')];
+ const scene=[...document.querySelectorAll('.book-field,.hero-copy,.category-labels,.work-pixels,.planet-ring')];
  function clearEntrance(){
   entranceRun++;entrance.forEach(a=>a.cancel());entrance=[];
   hero.classList.remove('is-scene-leaving');scene.forEach(node=>node.inert=hero.classList.contains('is-timeline'));
@@ -62,7 +62,10 @@
   viewport.scrollLeft=0;syncYear();
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   hero.classList.add('is-scene-leaving');
-  scene.forEach(node=>animate(node,[{opacity:sceneOpacity.get(node)},{opacity:0}]));
+  scene.forEach(node=>{
+   if(node.matches('.hero-copy'))animate(node,[{opacity:sceneOpacity.get(node),translate:'0 0'},{opacity:0,translate:'0 -12px'}],{duration:240,fill:'forwards'});
+   else animate(node,[{opacity:sceneOpacity.get(node)},{opacity:0}]);
+  });
   const viewRect=viewport.getBoundingClientRect();
   const destinations=[...panel.querySelectorAll('.timeline-work')].map(link=>({link,image:link.querySelector('img'),rect:link.querySelector('img').getBoundingClientRect()}));
   animate(panel,[{opacity},{opacity:1}]);
@@ -89,7 +92,7 @@
   panel.hidden=false;frozen.forEach(({link,transform,origin})=>{link.style.transform=transform;link.style.transformOrigin=origin});
   animate(panel,[{opacity},{opacity:0}],{fill:'forwards'});
   scene.forEach(node=>{
-   const isRing=node.matches('.planet-ring,.planet-ring-moon');
+   const isRing=node.matches('.planet-ring');
    const targetOpacity=node.matches('.category-labels')?(button.id==='gather'?1:0):isRing?(button.id==='gather'?0:1):1;
    animate(node,[{opacity:sceneOpacity.get(node)},{opacity:targetOpacity}]);
   });finish();
