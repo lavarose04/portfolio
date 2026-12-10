@@ -1,682 +1,127 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Li Mingyue (Lavarose) — Visual & AI Designer</title>
-<style>
-:root{
-  --bg:#07070a; --fg:#f2efe9; --muted:#8a8780; --accent:#c6ff3d; --pink:#ff8fc8; --accent2:#7b5cff;
-  --ease:cubic-bezier(.16,1,.3,1);
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{background:var(--bg);color:var(--fg);font-family:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-body{overflow:hidden}
-body.ready{overflow:auto}
-a{color:inherit;text-decoration:none}
-::selection{background:var(--accent);color:#000}
-@media (hover:hover){body,a,button{cursor:none}}
+  <meta charset="UTF-8">
+ <link rel="icon" type="image/svg+xml" href="favicon-my.svg?v=20261129system2">
+ <link rel="preload" href="fonts/Geist-variable.woff2?v=20261129system2" as="font" type="font/woff2" crossorigin>
+  <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20261124provided1">
 
-/* ---------- Preloader ---------- */
-#loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:flex-end;justify-content:space-between;padding:4vw;transition:clip-path 1.2s var(--ease);clip-path:inset(0 0 0 0)}
-#loader.out{clip-path:inset(0 0 100% 0)}
-#loader .count{font-size:clamp(80px,18vw,260px);font-weight:700;letter-spacing:-.06em;line-height:.8;font-variant-numeric:tabular-nums}
-#loader .lbl{font-size:13px;text-transform:uppercase;letter-spacing:.2em;color:var(--muted)}
-#loader .bar{position:absolute;left:0;top:0;height:2px;background:var(--accent);width:0}
 
-/* ---------- Cursor ---------- */
-.cursor,.cursor-dot{position:fixed;top:0;left:0;pointer-events:none;z-index:90;border-radius:50%;mix-blend-mode:difference}
-.cursor{width:40px;height:40px;margin:-20px 0 0 -20px;border:1px solid #fff;transition:width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease),background .4s}
-.cursor.hover{width:90px;height:90px;margin:-45px 0 0 -45px;background:#fff}
-.cursor-dot{width:6px;height:6px;margin:-3px 0 0 -3px;background:#fff}
-@media (hover:none){.cursor,.cursor-dot{display:none}}
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ee">
+  <title>MY Portfolio</title>
+  <link rel="stylesheet" href="home.bundle.css?v=20261209-review6">
+  <script src="media-manifest.js?v=20261125audit1" defer></script>
+  <script src="image-sizes.js?v=20261129system3" defer></script>
+  <script src="media-runtime.js?v=20261129system3" defer></script>
+  <script src="micro-polish.js?v=20261209-review6" defer></script>
+  <script src="project-routing.js?v=20261125audit1" defer></script>
+  <script src="categories.js?v=20261125audit1" defer></script>
+  <script src="projects.js?v=20261125ae1" defer></script>
+  <script src="about-profile.js?v=20261129contact1" defer></script>
+  <script src="orbit-physics.js?v=20261129fluid2" defer></script>
+  <script src="script.js?v=20261209-review5" defer></script>
+  <script src="timeline.js?v=20261209-review5" defer></script>
 
-/* ---------- Grain ---------- */
-.grain{position:fixed;inset:-50%;z-index:80;pointer-events:none;opacity:.035;
-  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  animation:grain 1s steps(6) infinite}
-@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-5%,3%)}40%{transform:translate(4%,-6%)}60%{transform:translate(-3%,7%)}80%{transform:translate(6%,2%)}100%{transform:translate(0,0)}}
+  <script src="navigation.js?v=20261125audit1" defer></script>
 
-/* ---------- Nav ---------- */
-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:28px 4vw;mix-blend-mode:difference}
-nav .logo{font-weight:700;font-size:18px;letter-spacing:-.02em}
-nav ul{display:flex;gap:36px;list-style:none;font-size:14px}
-nav ul a{position:relative;display:inline-block;overflow:hidden;height:1.2em;line-height:1.2em}
-nav ul a span{display:block;transition:transform .6s var(--ease)}
-nav ul a span::after{content:attr(data-t);display:block}
-nav ul a:hover span{transform:translateY(-100%)}
-nav .status{font-size:12px;display:flex;align-items:center;gap:8px;color:#ccc}
-nav .status i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:pulse 2s infinite}
-@keyframes pulse{50%{opacity:.3}}
-@media(max-width:760px){nav ul{display:none}}
 
-/* ---------- Smooth scroll wrapper ---------- */
-#scroll{position:fixed;top:0;left:0;width:100%;will-change:transform}
+  <script src="kinetic-title.js?v=20261209-review2" defer></script>
 
-/* ---------- Hero ---------- */
-#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
-#gl:not(.has-webgl){
-  background-image:radial-gradient(circle,rgba(39,24,74,.75) 0 .58px,transparent 1.48px);
-  background-size:16px 16px;
-}
+  <script src="preview-navigation.js?v=20261125audit1" defer></script>
 
-.hero{position:relative;height:100vh;min-height:640px;display:flex;flex-direction:column;justify-content:flex-end;padding:0 4vw 6vh;z-index:1}
-.hero .eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:.25em;color:var(--muted);margin-bottom:3vh;display:flex;gap:2vw}
-.hero h1{font-size:clamp(56px,13.5vw,240px);font-weight:700;line-height:.86;letter-spacing:-.065em;text-transform:uppercase}
-.hero h1 .line{display:block;overflow:hidden;padding-bottom:.04em}
-.hero h1 .char{display:inline-block;transform:translateY(110%) rotate(8deg);transform-origin:left bottom}
-@media (prefers-reduced-motion:reduce){.hero h1 .char{transform:none}}
-.hero h1 .outline{letter-spacing:-.02em;-webkit-text-stroke:1.5px var(--fg);color:transparent}
-.hero h1 .accent{color:var(--accent)}
-.hero h1 .pink{color:var(--pink)}
-.hero .bottom{display:flex;justify-content:space-between;align-items:flex-end;margin-top:5vh;gap:4vw;flex-wrap:wrap}
-.hero .bottom p{max-width:420px;font-size:17px;line-height:1.55;color:#c9c5bd}
-.fade-up{opacity:0;transform:translateY(30px)}
-.scroll-ind{display:flex;align-items:center;gap:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.scroll-ind .ln{width:1px;height:60px;background:#333;position:relative;overflow:hidden}
-.scroll-ind .ln::after{content:"";position:absolute;left:0;top:-100%;width:100%;height:100%;background:var(--accent);animation:drop 1.8s var(--ease) infinite}
-@keyframes drop{to{top:100%}}
 
-/* ---------- Buttons ---------- */
-.btn{position:relative;display:inline-flex;align-items:center;gap:12px;padding:20px 34px;border-radius:100px;border:1px solid rgba(255,255,255,.25);font-size:15px;overflow:hidden;background:none;color:var(--fg);font-family:inherit}
-.btn::before{content:"";position:absolute;inset:0;background:var(--accent);border-radius:inherit;transform:translateY(101%);transition:transform .6s var(--ease)}
-.btn:hover::before{transform:translateY(0)}
-.btn span{position:relative;z-index:1;transition:color .4s}
-.btn:hover span{color:#000}
-.magnetic{transition:transform .5s var(--ease)}
 
-/* ---------- Marquee ---------- */
-.marquee{position:relative;z-index:1;background:var(--accent);color:#000;padding:22px 0;overflow:hidden;transform:rotate(-2deg) scale(1.05);margin:8vh 0}
-.marquee .track{display:flex;white-space:nowrap;width:max-content;will-change:transform}
-.marquee .track span{font-size:clamp(28px,4vw,56px);font-weight:700;text-transform:uppercase;letter-spacing:-.03em;padding:0 2vw;display:flex;align-items:center;gap:4vw}
-.marquee .track span::after{content:"✦";font-size:.7em}
 
-/* ---------- Sections ---------- */
-section{position:relative;z-index:1;background:var(--bg)}
-.wrap{padding:16vh 4vw}
-.label{font-size:13px;text-transform:uppercase;letter-spacing:.25em;color:var(--muted);display:flex;align-items:center;gap:14px;margin-bottom:6vh}
-.label::before{content:"";width:40px;height:1px;background:var(--muted)}
-.about-text{font-size:clamp(28px,4.2vw,68px);line-height:1.12;letter-spacing:-.035em;font-weight:500;max-width:1400px}
-.about-text .w{display:inline-block;opacity:.12;transition:opacity .3s}
-.about-text .w.on{opacity:1}
-.about-text em{font-style:normal;color:var(--accent)}
 
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:2vw;margin-top:14vh;border-top:1px solid #222;padding-top:5vh}
-.stats div b{display:block;font-size:clamp(40px,6vw,96px);font-weight:700;letter-spacing:-.05em}
-.stats div small{color:var(--muted);font-size:14px}
-@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr);row-gap:5vh}}
+  <script src="finishing.js?v=20261129recording3" defer></script>
 
-/* ---------- Horizontal work ---------- */
-.work{height:400vh;background:transparent}
-.work .sticky{position:relative;will-change:transform;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-.work .head{padding:0 4vw;display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:5vh}
-.work .head h2{font-size:clamp(44px,min(8vw,12vh),140px);letter-spacing:-.06em;line-height:.9;text-transform:uppercase}
-.work .head .idx-r{display:flex;align-items:center;gap:28px}
-.work .head .idx{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
-.hz{display:flex;width:max-content;gap:3vw;padding:0 4vw;will-change:transform}
-.card{flex:0 0 auto;width:min(46vw,640px,62vh);perspective:1200px}
-.card .inner{position:relative;aspect-ratio:4/3;transform-style:preserve-3d;transition:transform .7s var(--ease)}
-.card .art{position:absolute;inset:0}
-.card .tag{position:absolute;top:0;right:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.card .num{position:absolute;top:0;left:0;font-size:13px;font-weight:500;letter-spacing:.08em;color:var(--muted);line-height:1;font-variant-numeric:tabular-nums}
-.card .meta{display:flex;justify-content:space-between;gap:16px;margin-top:22px;align-items:baseline;border-top:1px solid var(--line);padding-top:16px}
-.card .meta span{white-space:nowrap}
-.card .meta h3{font-size:clamp(22px,2.2vw,34px);letter-spacing:-.03em;font-weight:600}
-.card .meta span{color:var(--muted);font-size:14px}
-@media(max-width:760px){
-  .card{width:78vw}
-  .work .head .idx-r{align-items:flex-end;flex-direction:column;gap:8px}
-  .work .head .idx-r .btn{padding:10px 14px;font-size:12px;white-space:nowrap}
-  .work .head .idx{white-space:nowrap}
-}
-
-/* ---------- Services ---------- */
-.svc{border-top:1px solid #222}
-.svc-row{position:relative;display:grid;grid-template-columns:80px 1fr auto;align-items:center;padding:4.5vh 0;border-bottom:1px solid #222;overflow:hidden}
-.svc-row::before{content:"";position:absolute;inset:0;background:var(--fg);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease)}
-.svc-row:hover::before{transform:scaleY(1)}
-.svc-row>*{position:relative;z-index:1;transition:color .4s,transform .6s var(--ease)}
-.svc-row:hover>*{color:#000}
-.svc-row:hover h3{transform:translateX(2vw)}
-.svc-row .n{color:var(--muted);font-size:14px}
-.svc-row h3{font-size:clamp(32px,5.5vw,92px);letter-spacing:-.05em;font-weight:600;text-transform:uppercase;line-height:1}
-.svc-row p{color:var(--muted);font-size:14px;max-width:260px;text-align:right}
-
-/* ---------- Footer / contact ---------- */
-.contact{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:16vh 4vw 4vh;overflow:hidden}
-.contact .big{font-size:clamp(60px,15vw,260px);letter-spacing:-.07em;line-height:.85;font-weight:700;text-transform:uppercase}
-.contact .big .line{display:block;overflow:hidden}
-.contact .big .line>span{display:inline-block}
-.contact .row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:3vh;margin-top:8vh}
-.circle-btn{width:clamp(140px,14vw,200px);aspect-ratio:1;border-radius:50%;background:var(--accent);color:#000;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:16px;text-align:center;line-height:1.2}
-.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2vh;color:var(--muted);font-size:13px;border-top:1px solid #222;padding-top:3vh;margin-top:10vh}
-.foot .socials{display:flex;gap:28px}
-.foot .socials a:hover{color:var(--accent)}
-
-.reveal{opacity:0;transform:translateY(60px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-/* ---------- Language toggle ---------- */
-.nav-r{display:flex;align-items:center;gap:22px}
-.lang{position:relative;display:flex;align-items:center;padding:4px;border-radius:100px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font:600 12px/1 inherit;font-family:inherit}
-.lang span{position:relative;z-index:1;width:34px;padding:7px 0;text-align:center;transition:color .5s var(--ease)}
-.lang i{position:absolute;top:4px;bottom:4px;left:4px;width:34px;border-radius:100px;background:#fff;transition:transform .6s var(--ease)}
-.lang span.on{color:#000}
-html[lang=zh-CN] .lang i{transform:translateX(34px)}
-@media(max-width:760px){nav .status{display:none}}
-#curtain{position:fixed;inset:0;z-index:95;background:var(--accent);pointer-events:none;transform:translateY(100%)}
-/* ---------- Chinese typography (Guangyu-style: bilingual stacks, light weight, tight leading, #tags) ---------- */
-html[lang=zh-CN] body{font-family:"Inter","PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Noto Sans SC","Source Han Sans SC","Microsoft YaHei",sans-serif}
-html[lang=zh-CN] .hero h1 .outline{-webkit-text-stroke-width:1.5px}
-html[lang=zh-CN] .hero h1 .line{padding-top:.12em;margin-top:-.12em}
-html[lang=zh-CN] .hero h1 .line:last-child{-webkit-text-stroke:.02em currentColor}
-.hero h1 .cjk-s{font-size:.8em;position:relative;top:-.07em;margin-left:.04em}
-.hero h1 .cjk-s .char{-webkit-text-stroke:1.5px var(--fg)}
-html[lang=zh-CN] .scroll-ind{text-transform:none;letter-spacing:0;font-weight:300;font-size:14px;font-weight:400}
-html[lang=zh-CN] .eyebrow{align-items:baseline}
-html[lang=zh-CN] .eyebrow{text-transform:none;letter-spacing:-.01em;font-size:clamp(15px,1.4vw,20px);font-weight:400;color:#bdb9b1;gap:2.2vw;flex-wrap:wrap}
-html[lang=zh-CN] .hero .bottom p{font-size:clamp(16px,1.35vw,20px);font-weight:300;line-height:1.25;letter-spacing:-.01em;max-width:520px;color:#d8d4cc;font-weight:400}
-html[lang=zh-CN] .label{text-transform:none;letter-spacing:-.01em;font-size:clamp(16px,1.3vw,20px);font-weight:400;color:#cfcbc3}
-html[lang=zh-CN] .label::before{display:none}
-html[lang=zh-CN] .about-text{font-weight:500;line-height:1.1;letter-spacing:-.02em;font-size:clamp(28px,4vw,64px)}
-html[lang=zh-CN] .about-text em{font-weight:600}
-html[lang=zh-CN] .stats div small{font-weight:400;font-size:15px}
-html[lang=zh-CN] .marquee .track span{font-weight:700;letter-spacing:-.02em;text-transform:none}
-html[lang=zh-CN] .work .head h2{font-weight:700;letter-spacing:-.03em;line-height:1;text-transform:none;font-size:clamp(40px,min(7vw,11vh),120px)}
-html[lang=zh-CN] .card .meta h3{font-weight:600;line-height:1.05;letter-spacing:-.02em}
-html[lang=zh-CN] .en{font-weight:400}
-html[lang=zh-CN] .card .meta h3 .en{color:var(--muted)}
-html[lang=zh-CN] .card .tag{text-transform:none;letter-spacing:0}
-html[lang=zh-CN] .svc-row h3{font-weight:600;letter-spacing:-.03em;text-transform:none;line-height:1}
-html[lang=zh-CN] .svc-row h3 .en{margin-left:.25em;font-size:.55em;vertical-align:.55em;color:var(--muted)}
-html[lang=zh-CN] .svc-row:hover h3 .en{color:#000}
-html[lang=zh-CN] .svc-row p{font-weight:400;font-size:15px;line-height:1.3;max-width:320px}
-html[lang=zh-CN] .contact .big{font-size:clamp(48px,10vw,190px);line-height:1;letter-spacing:-.03em}
-html[lang=zh-CN] .contact .big .line:first-child span{-webkit-text-stroke:.015em currentColor}
-html[lang=zh-CN] .contact .big .line:last-child{font-size:.62em;letter-spacing:-.06em;line-height:.95}
-.contact .big .line{padding:0 .06em .1em;margin:0 -.06em}
-html[lang=zh-CN] .circle-btn{font-weight:600}
-html[lang=zh-CN] .foot{font-weight:400}
-/* ---------- 统一封面 (v17): no box; on hover a fluorescent-lime disc grows behind the object and follows the cursor ---------- */
-.stage{position:relative;overflow:visible;background:none;--dx:0px;--dy:0px}
-.stage::before{content:"";position:absolute;left:50%;top:50%;height:120%;aspect-ratio:1;
-  background:
-    radial-gradient(circle closest-side,#e4ff8e 0%,#c6ff3d 32%,#ace522 49.6%,transparent 50.2%),
-    radial-gradient(circle closest-side,rgba(198,255,61,.15) 48%,rgba(198,255,61,.075) 62%,rgba(198,255,61,.02) 79%,transparent 100%);
-  transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(0);
-  transition:transform .9s var(--ease);pointer-events:none}
-.stage::after{content:"";position:absolute;left:28%;right:28%;bottom:9%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);pointer-events:none;transition:opacity .6s}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:0;z-index:1;filter:saturate(.55) brightness(.8);
-  transform:translate(calc(var(--dx) * -.35),calc(var(--dy) * -.35));transition:filter .8s var(--ease),transform 1.1s var(--ease)}
-@media (hover:hover){
-a:hover .stage img,.stage:hover img{filter:saturate(1.05) brightness(1) drop-shadow(0 24px 30px rgba(0,0,0,.45));transform:translate(calc(var(--dx) * -.35),calc(var(--dy) * -.35 - 3%)) scale(1.05)}
-a:hover .stage::before,.stage:hover::before{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1)}
-a:hover .stage::after,.stage:hover::after{opacity:0}
-a:hover .stage + * h3,a:hover h3{color:var(--accent);transition:color .5s}
-}
-@media (hover:none){.stage img{filter:saturate(.9) brightness(.95)}}
-@media (prefers-reduced-motion:reduce){.stage::before,.stage::after,.stage img{transition:none}}
-.card .tag,.card .num{z-index:2}
-</style>
+ <script src="system-polish.js?v=20261130resume1" defer></script>
+<!-- SHARE_META_START -->
+  <meta name="description" content="MY Portfolio 个人设计作品集，涵盖品牌、角色与IP、数字媒体、书籍和空间设计。">
+  <link rel="canonical" href="https://lavarose04.github.io/portfolio/index.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="MY Portfolio">
+  <meta property="og:title" content="MY Portfolio">
+  <meta property="og:description" content="MY Portfolio 个人设计作品集，涵盖品牌、角色与IP、数字媒体、书籍和空间设计。">
+  <meta property="og:url" content="https://lavarose04.github.io/portfolio/index.html">
+  <meta property="og:image" content="https://lavarose04.github.io/portfolio/media/share-site.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="MY Portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="MY Portfolio">
+  <meta name="twitter:description" content="MY Portfolio 个人设计作品集，涵盖品牌、角色与IP、数字媒体、书籍和空间设计。">
+  <meta name="twitter:image" content="https://lavarose04.github.io/portfolio/media/share-site.jpg">
+<!-- SHARE_META_END -->
+<script defer src="review-layout.js"></script>
 </head>
 <body>
-
-<div id="loader"><div class="bar"></div><div class="count">0</div><div class="lbl" data-i="load">Loading experience</div></div>
-<div class="cursor"></div><div class="cursor-dot"></div>
-<div class="grain"></div>
-<div id="curtain"></div>
-<canvas id="gl"></canvas>
-
-<nav>
-  <a href="#" class="logo magnetic">Lavarose®</a>
-  <ul>
-    <li><a href="#work" data-i="n1"><span data-t="Work">Work</span></a></li>
-    <li><a href="#about" data-i="n2"><span data-t="About">About</span></a></li>
-    <li><a href="#services" data-i="n3"><span data-t="Services">Services</span></a></li>
-    <li><a href="#contact" data-i="n4"><span data-t="Contact">Contact</span></a></li>
-  </ul>
-  <div class="nav-r"><div class="status"><i></i><span data-i="status">Open to opportunities — 2027</span></div><button class="lang magnetic" id="lang" aria-label="Switch language / 切换语言"><span data-l="en">EN</span><span data-l="zh">中</span><i></i></button></div>
-</nav>
-
-<div id="scroll">
-  <header class="hero">
-    <div class="eyebrow fade-up" data-i="eyebrow"><span>Welcome to</span><span>/</span><span>Visual &amp; AI Design</span><span>/</span><span>@lavarose</span></div>
-    <h1>
-      <span class="line split" data-i="h1a"><span class="accent">M</span><span class="outline">ing</span><span class="accent">y</span><span class="outline">ue's</span></span>
-      <span class="line split" data-i="h1b">World</span>
-    </h1>
-    <div class="bottom">
-      <p class="fade-up" data-i="intro">Visual &amp; AI designer working across brand, character IP, new media, editorial and spatial design — dreaming up worlds you can hold, scroll and play.</p>
-      <a href="#work" class="btn magnetic fade-up"><span data-i="cta">View selected work →</span></a>
-      <div class="scroll-ind fade-up"><div class="ln"></div><span data-i="scroll">Scroll</span></div>
-    </div>
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <header class="header">
+    <a class="wordmark" href="#home" aria-label="回到首页">MY Portfolio</a>
+    <nav aria-label="主导航"><a href="work.html">作品 <span>WORK</span></a><a href="#about">关于 <span>ABOUT</span></a></nav>
+    <span class="header-note">VISUAL &amp; AI DESIGN</span>
   </header>
+  <main id="main-content" tabindex="-1">
+    <section class="hero-track" id="home" aria-labelledby="hero-title">
+      <div class="hero">
 
-  <div class="marquee"><div class="track" id="mq" data-i="mq">
-    <span>Brand &amp; Communication</span><span>Character &amp; IP</span><span>Digital &amp; New Media</span><span>Book &amp; Editorial</span><span>Installation &amp; Space</span>
-  </div></div>
-
-  <section id="about"><div class="wrap">
-    <div class="label" data-i="lAbout">About</div>
-    <p class="about-text" id="aboutText" data-i="about">I'm <em>Li Mingyue</em>, a.k.a. Lavarose — born 2004, Taurus, INFJ / INTJ. A daydreamer and an occasional sports genius, a certified <em>milk-tea connoisseur</em>, with a playlist that lives on Western rock and electronic music. If you love the film <em>Journey to the West</em> (2021), we're going to be friends.</p>
-    <div class="stats">
-      <div class="reveal"><b data-count="17">0</b><small data-i="s1">Projects</small></div>
-      <div class="reveal"><b data-count="5">0</b><small data-i="s2">Disciplines</small></div>
-      <div class="reveal"><b data-count="3">0</b><small data-i="s3">Years creating</small></div>
-      <div class="reveal"><b data-count="100">0</b><small data-i="s4">% Milk-tea powered</small></div>
-    </div>
-  </div></section>
-
-  <section class="work" id="work">
-    <div class="sticky">
-      <div class="head"><h2 data-i="wh">Selected<br>Work</h2><div class="idx-r"><a href="work.html" class="btn magnetic"><span data-i="allw">All 17 projects →</span></a><div class="idx"><span id="wIdx">01</span> / 06</div></div></div>
-      <div class="hz" id="hz">
-        <a class="card" href="case-zhang-chun-xia.html">
-          <div class="inner">
-            <div class="art stage"><img src="img/selected/zhang-chun-xia.png" width="1000" height="750" alt="" decoding="async"></div>
-            <div class="tag" data-i="ct0">Book Design · 2026</div><div class="num">01</div>
-          </div>
-          <div class="meta"><h3 data-i="cn0">Poems By Sun Yitong</h3><span data-i="cc0">Book &amp; Editorial</span></div>
-        </a>
-        <a class="card" href="case-haidian-jiwa.html">
-          <div class="inner">
-            <div class="art stage"><img src="img/selected/haidian-jiwa.png" width="1000" height="750" alt="" decoding="async"></div>
-            <div class="tag" data-i="ct1">Character IP · 2026</div><div class="num">02</div>
-          </div>
-          <div class="meta"><h3 data-i="cn1">Haidian Jiwa</h3><span data-i="cc1">Character &amp; IP</span></div>
-        </a>
-        <a class="card" href="case-fangshan-haoshi.html">
-          <div class="inner">
-            <div class="art stage"><img src="img/selected/fangshan-haoshi.png" width="1000" height="750" alt="" decoding="async"></div>
-            <div class="tag" data-i="ct2">Packaging · 2025</div><div class="num">03</div>
-          </div>
-          <div class="meta"><h3 data-i="cn2">Fangshan Persimmon</h3><span data-i="cc2">Brand &amp; Communication</span></div>
-        </a>
-        <a class="card" href="case-xiaoshajiang-tea.html">
-          <div class="inner">
-            <div class="art stage"><img src="img/selected/xiaoshajiang-tea.png" width="1000" height="750" alt="" decoding="async"></div>
-            <div class="tag" data-i="ct3">Branding · 2025</div><div class="num">04</div>
-          </div>
-          <div class="meta"><h3 data-i="cn3">Xiaoshajiang Honeysuckle Tea</h3><span data-i="cc3">Brand &amp; Communication</span></div>
-        </a>
-        <a class="card" href="case-united-nations-candidate.html">
-          <div class="inner">
-            <div class="art stage"><img src="img/selected/united-nations-candidate.png" width="1000" height="750" alt="" decoding="async"></div>
-            <div class="tag" data-i="ct4">Game Design · 2025</div><div class="num">05</div>
-          </div>
-          <div class="meta"><h3 data-i="cn4">United Nations Candidate</h3><span data-i="cc4">Digital &amp; New Media</span></div>
-        </a>
-        <a class="card" href="case-spring-equinox.html">
-          <div class="inner">
-            <div class="art stage"><img src="img/selected/spring-equinox.png" width="1000" height="750" alt="" decoding="async"></div>
-            <div class="tag" data-i="ct5">Handmade Book · 2025</div><div class="num">06</div>
-          </div>
-          <div class="meta"><h3 data-i="cn5">Song of the Spring Equinox</h3><span data-i="cc5">Book &amp; Editorial</span></div>
-        </a>
+        <div id="book-field" class="book-field"></div>
+        <div class="category-labels" aria-hidden="true"></div>
+        <section class="home-timeline" aria-label="作品时间线" hidden>
+          <div class="timeline-toolbar"><nav class="timeline-years glass-tabs" aria-label="跳转作品年份"></nav></div>
+          <div class="timeline-viewport" tabindex="0" aria-label="作品时间轴，可左右拖动、滑动或使用方向键浏览"><div class="timeline-axis"></div></div>
+          <p class="timeline-hint">←︎ 从新到旧 · 左右拖动浏览 · 点击作品查看详情 →︎</p>
+        </section>
+        <div class="hero-copy">
+          <p class="eyebrow">WELCOME TO</p>
+          <h1 id="hero-title" aria-label="MY WORLD"><span class="kinetic-title"><button class="my-word" type="button" aria-label="展开铭玥的名字" aria-expanded="false"><span>M</span><span class="name-fold"><span>ING</span></span><span>Y</span><span class="name-fold"><span>UE'S</span></span></button><span class="world-word"> WORLD</span></span></h1>
+          <p class="hero-caption"><span aria-hidden="true">欢迎来到<span class="name-window"><span class="name-reel"><span>「我」</span><span>「铭玥」</span></span></span>的世界</span><span class="visually-hidden" id="hero-caption-readable">欢迎来到“我”的世界</span></p>
+        </div>
+        <div class="hero-bottom">
+          <a class="scroll-note" href="#about"><span class="scroll-arrow">↓︎</span><span>向下，认识我<small>SCROLL TO MEET THE DESIGNER</small></span></a>
+          <div class="composition-control glass-tabs" role="group" aria-label="作品排列"><button id="scatter" aria-pressed="true">旋转 <span>Orbit</span></button><button id="gather" aria-pressed="false">聚拢 <span>Gather</span></button><button id="timeline" aria-pressed="false">时间线 <span>Timeline</span></button><button id="orbit-pause" type="button" aria-pressed="false" aria-label="暂停自动旋转"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+          <span class="group-total" aria-live="off"></span><span class="counter" aria-label="当前作品"><span class="counter-title"></span><span class="counter-dot" aria-hidden="true">·</span><span class="counter-value"><span id="progress">01</span> / <span id="work-total">12</span></span></span>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+    <section class="about-section" id="about" aria-labelledby="about-title">
 
-  <section id="services"><div class="wrap">
-    <div class="label" data-i="lSvc">What I do</div>
-    <div class="svc">
-      <div class="svc-row reveal"><span class="n">01</span><h3 data-i="sv0">Brand</h3><p data-i="sp0">Brand &amp; visual communication, packaging and identity.</p></div>
-      <div class="svc-row reveal"><span class="n">02</span><h3 data-i="sv1">Character &amp; IP</h3><p data-i="sp1">Mascots, IP worlds and collectible characters.</p></div>
-      <div class="svc-row reveal"><span class="n">03</span><h3 data-i="sv2">New Media</h3><p data-i="sp2">Interactive posters, games, mini-apps and AI visuals.</p></div>
-      <div class="svc-row reveal"><span class="n">04</span><h3 data-i="sv3">Editorial</h3><p data-i="sp3">Book design, handmade books and typography.</p></div>
-      <div class="svc-row reveal"><span class="n">05</span><h3 data-i="sv4">Space</h3><p data-i="sp4">Installations and spatial experiences.</p></div>
-    </div>
-  </div></section>
+      <figure class="about-portrait">
+        <img src="assets/self-portrait.jpg" alt="Mingyue 的手绘自画像，下方写着 LAVAROSE" width="1265" height="1308" loading="lazy">
 
-  <section class="contact" id="contact">
-    <div>
-      <div class="label" data-i="lCt">Got a project?</div>
-      <div class="big"><span class="line"><span data-i="b1">Let's work</span></span><span class="line"><span style="color:var(--accent)" data-i="b2">together</span></span></div>
-      <div class="row">
-        <a href="mailto:myrose2004@outlook.com" class="btn magnetic"><span>myrose2004@outlook.com</span></a>
-        <a href="mailto:myrose2004@outlook.com" class="circle-btn magnetic" data-i="circ">Get in<br>touch ↗</a>
+      </figure>
+      <div class="about-copy">
+        <h2 id="about-title" class="eyebrow"><span class="about-label-cn">关于我</span><span lang="en">ABOUT ME</span></h2>
+        <p class="profile-name">李铭玥 <span lang="en">Li Mingyue</span></p>
+        <p class="profile-meta">2004.4<span>｜</span>金牛座<span>｜</span>INFJ/INTJ</p>
+        <p class="profile-social"><button type="button" id="profile-toggle" aria-pressed="false" aria-controls="profile-details" aria-label="切换到 LMY 个人履历"><span>@lavarose</span><svg class="profile-switch-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 6h13m-3-3 3 3-3 3M17 14H4m3-3-3 3 3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="profile-switch-hint">简历</span></button></p>
+        <div id="profile-details" aria-live="polite">
+          <div id="profile-personal">
+        <p class="profile-bio">喜欢做梦，偶尔精力旺盛的运动天才<br>奶茶高级品鉴师<br>歌单常驻欧美摇滚和电子乐</p>
+        <p class="profile-invitation">如果你也喜欢《宇宙探索编辑部》，<br>那我们会成为好朋友。</p>
+          </div>
+          <div id="profile-professional" class="profile-professional" hidden>
+            <section aria-labelledby="profile-education"><h3 id="profile-education">教育经历</h3><dl>
+              <div><dt>2022.08—2026.07</dt><dd>清华大学美术学院 视觉传达设计系（本科）</dd></div>
+              <div><dt>2026.08—至今</dt><dd>清华大学美术学院 视觉传达设计系（硕士）</dd></div>
+            </dl></section>
+            <section aria-labelledby="profile-academic"><h3 id="profile-academic">学习与获奖</h3>
+              <p>外语成绩：CET6（541）</p>
+              <p>“清华之友”综合奖学金</p>
+            </section>
+            <section aria-labelledby="profile-internships"><h3 id="profile-internships">实习经历</h3><dl>
+              <div><dt>2024.07—2024.09</dt><dd>中国青年报社—视觉中心</dd></div>
+              <div><dt>2025.06—2025.09</dt><dd>美团—短视频与直播设计组</dd></div>
+            </dl></section>
+            <a class="resume-download" href="assets/resume.pdf?v=20261130resume1" download="李铭玥-简历.pdf" title="下载李铭玥的 PDF 简历">下载 PDF 简历 ↓</a>
+          </div>
+        </div>
+        <p class="profile-contact"><button type="button" class="email-copy" data-email="myrose2004@outlook.com" aria-label="复制邮箱：myrose2004@outlook.com"><span class="email-feedback"><span class="email-address">myrose2004@outlook.com</span><span class="email-success" aria-hidden="true">✓ 已复制</span></span><svg class="email-copy-icon" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="7" y="7" width="10" height="11" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M13 7V4a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></p>
       </div>
-    </div>
-    <div class="foot">
-      <span data-i="copy">© 2026 Li Mingyue · Lavarose</span>
-      <div class="socials"><a href="work.html" data-i="f1">All Work</a><a href="https://lavarose04.github.io/portfolio/assets/resume.pdf" target="_blank" rel="noopener" data-i="f2">Resume (PDF)</a><a href="mailto:myrose2004@outlook.com" data-i="f3">Email</a></div>
-      <span id="clock">Local time —</span>
-    </div>
-  </section>
-</div>
-
-<script>
-const I18N_ZH = {
-"load": "加载中",
-"n1": "<span data-t=\"作品\">作品</span>",
-"n2": "<span data-t=\"关于\">关于</span>",
-"n3": "<span data-t=\"方向\">方向</span>",
-"n4": "<span data-t=\"联系\">联系</span>",
-"status": "2027 · 期待新的合作",
-"eyebrow": "<span>#欢迎来到</span><span>#视觉与AI设计</span><span>@lavarose</span>",
-"h1a": "<span class=\"accent\">M</span><span class=\"outline\">ING</span><span class=\"accent\">Y</span><span class=\"outline\">UE</span><span class=\"outline cjk-s\">的</span>",
-"h1b": "小小世界",
-"intro": "视觉与AI设计师，游走在#品牌、#角色IP、#新媒体、#书籍编辑与#空间设计之间——造一些可以拿在手里、滑动浏览、也可以玩的世界。",
-"cta": "查看精选作品 →",
-"scroll": "向下，认识我",
-"mq": "<span>#品牌与视觉传播 Brand</span><span>#IP与角色设计 Character</span><span>#数字与新媒体 New Media</span><span>#书籍与编辑设计 Editorial</span><span>#装置与空间 Space</span>",
-"lAbout": "#关于我",
-"about": "#我是 <em>李铭玥</em> Li Mingyue，也叫Lavarose。#2004年4月出生 金牛座 Taurus，INFJ / INTJ。#爱好 睡大觉并且非常喜欢做梦 Dreaming，偶尔精力旺盛的运动天才；<em>#奶茶高级品鉴师</em> 无条件支持正山小种和金骏眉；#歌单 常驻欧美摇滚 Rock 和电子乐 Electronic。#宇宙探索编辑部 如果你也喜欢<em>《宇宙探索编辑部》</em>，那我们会成为好朋友。",
-"s1": "个项目",
-"s2": "个设计方向",
-"s3": "年持续创作",
-"s4": "% 奶茶驱动",
-"wh": "#精选作品<br>Selected Work",
-"lSvc": "#我做了什么",
-"lCt": "#有想法？聊聊吧",
-"b1": "一起造个梦吧",
-"circ": "联系我 ↗",
-"copy": "© 2026 李铭玥 · Lavarose",
-"f1": "全部作品",
-"allw": "全部 17 个作品 →",
-"f2": "简历",
-"f3": "邮箱",
-"b2": "Let's work together",
-"ct0": "书籍设计 · 2026",
-"ct1": "IP形象 · 2026",
-"ct2": "包装 · 2025",
-"ct3": "品牌 · 2025",
-"ct4": "游戏设计 · 2025",
-"ct5": "手工书 · 2025",
-"cn0": "张春霞相当一般",
-"cc0": "书籍与编辑设计",
-"cn1": "海淀鸡娃",
-"cc1": "IP 与角色设计",
-"cn2": "房山好柿",
-"cc2": "品牌与视觉传播",
-"cn3": "小沙江金银花茶",
-"cc3": "品牌与视觉传播",
-"cn4": "新共和国候选人",
-"cc4": "数字与新媒体",
-"cn5": "春分之歌",
-"cc5": "书籍与编辑设计",
-"sv0": "品牌<span class=\"en\">Brand</span>",
-"sp0": "品牌与视觉传播、包装与识别系统。",
-"sv1": "角色IP<span class=\"en\">Character</span>",
-"sp1": "吉祥物、IP世界观与潮玩角色。",
-"sv2": "新媒体<span class=\"en\">New Media</span>",
-"sp2": "交互海报、游戏、小程序与AI视觉。",
-"sv3": "书籍编辑<span class=\"en\">Editorial</span>",
-"sp3": "书籍设计、手工书与字体设计。",
-"sv4": "装置空间<span class=\"en\">Space</span>",
-"sp4": "装置与空间体验。"
-};
-(() => {
-const $ = (s, c=document) => c.querySelector(s), $$ = (s, c=document) => [...c.querySelectorAll(s)];
-const lerp = (a,b,t) => a+(b-a)*t, clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const touch = matchMedia('(hover: none)').matches;
-
-/* ---------- i18n: capture English, split helpers, apply ---------- */
-const EN = {}; $$('[data-i]').forEach(el => EN[el.dataset.i] = el.innerHTML);
-const about = $('#aboutText'), mq = $('#mq');
-let words = [];
-const CJK = '\u3000-\u303f\u4e00-\u9fff\uff00-\uffef';
-function splitHero(){
-  $$('.split').forEach(line => {
-    const walk = node => {
-      [...node.childNodes].forEach(n => {
-        if (n.nodeType === 3) {
-          const frag = document.createDocumentFragment();
-          [...n.textContent].forEach(ch => { const s=document.createElement('span'); s.className='char'; s.textContent=ch; frag.appendChild(s); });
-          n.replaceWith(frag);
-        } else if (!n.classList.contains('char')) walk(n);
-      });
-    }; walk(line);
-  });
-}
-function wrapAbout(){
-  const re = new RegExp('[' + CJK + ']|\\s+|[^\\s' + CJK + ']+', 'g');
-  (function wrapWords(node){
-    [...node.childNodes].forEach(n=>{
-      if(n.nodeType===3){
-        const frag=document.createDocumentFragment();
-        (n.textContent.match(re)||[]).forEach(w=>{ if(/^\s+$/.test(w)) frag.appendChild(document.createTextNode(w)); else {const s=document.createElement('span');s.className='w';s.textContent=w;frag.appendChild(s);} });
-        n.replaceWith(frag);
-      } else wrapWords(n);
-    });
-  })(about);
-  words = $$('.w', about);
-}
-function animateHero(base){
-  if (reduced) return;
-  $$('.hero .char').forEach((el,i)=>{
-    el.animate([{transform:'translateY(110%) rotate(8deg)'},{transform:'translateY(0) rotate(0)'}],
-      {duration:1400,delay:base+i*45,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});
-  });
-}
-let lang = (new URLSearchParams(location.search).get('lang') || (()=>{try{return localStorage.getItem('lang')}catch(e){}})() || 'en') === 'zh' ? 'zh' : 'en';
-function applyLang(l){
-  lang = l;
-  document.documentElement.lang = l === 'zh' ? 'zh-CN' : 'en';
-  const d = l === 'zh' ? I18N_ZH : EN;
-  $$('[data-i]').forEach(el => { const v = d[el.dataset.i]; if (v != null) el.innerHTML = v; });
-  mq.innerHTML += mq.innerHTML;
-  splitHero(); wrapAbout();
-  $$('#lang span').forEach(x => x.classList.toggle('on', x.dataset.l === l));
-  document.title = l === 'zh' ? '李铭玥 Lavarose — 视觉与 AI 设计师' : 'Li Mingyue (Lavarose) — Visual & AI Designer';
-  try { localStorage.setItem('lang', l); } catch(e) {}
-  dispatchEvent(new Event('resize'));
-}
-applyLang(lang);
-const curtain = $('#curtain');
-document.addEventListener('click', e => {
-  const a = e.target.closest('a'); if (!a || e.metaKey || e.ctrlKey || a.target === '_blank') return;
-  const href = a.getAttribute('href') || '';
-  if (!/\.html/.test(href) || /^(https?:|mailto:)/.test(href)) return;
-  e.preventDefault();
-  curtain.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],{duration:reduced?1:550,easing:'cubic-bezier(.76,0,.24,1)',fill:'forwards'}).finished.then(()=>location.href=href);
-});
-addEventListener('pageshow', e => { if (e.persisted) curtain.animate([{transform:'translateY(0)'},{transform:'translateY(-100%)'}],{duration:600,fill:'forwards'}); });
-let switching = false;
-$('#lang').addEventListener('click', async () => {
-  if (switching) return; switching = true;
-  const next = lang === 'zh' ? 'en' : 'zh';
-  if (reduced) { applyLang(next); animateHero(0); switching = false; return; }
-  const ez = 'cubic-bezier(.76,0,.24,1)';
-  await curtain.animate([{transform:'translateY(100%)'},{transform:'translateY(0)'}],{duration:550,easing:ez,fill:'forwards'}).finished;
-  applyLang(next); animateHero(250);
-  await curtain.animate([{transform:'translateY(0)'},{transform:'translateY(-100%)'}],{duration:650,easing:ez,fill:'forwards'}).finished;
-  switching = false;
-});
-
-/* ---------- Preloader ---------- */
-const countEl = $('#loader .count'), bar = $('#loader .bar');
-let c = 0;
-const tick = () => {
-  c += Math.max(1, Math.round((100 - c) * 0.08));
-  if (c > 100) c = 100;
-  countEl.textContent = c; bar.style.width = c + '%';
-  if (c < 100) setTimeout(tick, 28); else setTimeout(intro, 300);
-};
-tick();
-
-function intro(){
-  $('#loader').classList.add('out');
-  document.body.classList.add('ready');
-  animateHero(500);
-  $$('.fade-up').forEach((el,i)=>{
-    el.animate([{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'none'}],
-      {duration:1200,delay:1100+i*120,easing:'cubic-bezier(.16,1,.3,1)',fill:'forwards'});
-  });
-}
-
-/* ---------- Smooth scroll (lerp) ---------- */
-const scroller = $('#scroll');
-let cur = 0, target = 0;
-const setHeight = () => { document.body.style.height = scroller.getBoundingClientRect().height + 'px'; };
-addEventListener('resize', setHeight); setTimeout(setHeight, 50); addEventListener('load', setHeight);
-addEventListener('scroll', () => target = scrollY, {passive:true});
-$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-  const id = a.getAttribute('href'); if (id.length < 2) return;
-  e.preventDefault(); const el = $(id); if (!el) return;
-  scrollTo({top: el.offsetTop, behavior: 'instant'});
-}));
-
-/* ---------- Cursor ---------- */
-const cur1 = $('.cursor'), dot = $('.cursor-dot');
-let mx = innerWidth/2, my = innerHeight/2, cx = mx, cy = my;
-addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate(${mx}px,${my}px)`; });
-const h1 = $('.hero h1');
-
-$$('a,button,.card').forEach(el => {
-  el.addEventListener('mouseenter', () => cur1.classList.add('hover'));
-  el.addEventListener('mouseleave', () => cur1.classList.remove('hover'));
-});
-
-/* ---------- Magnetic ---------- */
-if (!touch) $$('.magnetic').forEach(el => {
-  el.addEventListener('mousemove', e => {
-    const r = el.getBoundingClientRect();
-    const x = e.clientX - r.left - r.width/2, y = e.clientY - r.top - r.height/2;
-    el.style.transform = `translate(${x*.35}px,${y*.45}px)`;
-  });
-  el.addEventListener('mouseleave', () => el.style.transform = '');
-});
-
-/* ---------- Card tilt ---------- */
-$$('.card').forEach(card => {
-  const inner = $('.inner', card);
-  card.addEventListener('mousemove', e => {
-    const r = inner.getBoundingClientRect();
-    const px = (e.clientX - r.left)/r.width, py = (e.clientY - r.top)/r.height;
-    inner.style.transform = `rotateY(${(px-.5)*14}deg) rotateX(${(.5-py)*14}deg)`;
-  });
-  card.addEventListener('mouseleave', () => inner.style.transform = '');
-});
-
-/* ---------- Reveal & counters ---------- */
-const io = new IntersectionObserver(es => es.forEach(e => {
-  if (!e.isIntersecting) return;
-  e.target.classList.add('in');
-  const b = $('[data-count]', e.target);
-  if (b && !b.done) { b.done = 1; const end = +b.dataset.count, t0 = performance.now();
-    const step = t => { const p = Math.min(1,(t-t0)/1800), v = 1-Math.pow(1-p,4); b.textContent = Math.round(end*v) + (end>=99?'':'+'); if(p<1) requestAnimationFrame(step); };
-    requestAnimationFrame(step); }
-  io.unobserve(e.target);
-}), {threshold:.2});
-$$('.reveal').forEach(el => io.observe(el));
-
-/* ---------- Marquee ---------- */
-let mqX = 0, mqVel = 0;
-
-/* ---------- WebGL shader background ---------- */
-const cv = $('#gl'), gl = reduced ? null : cv.getContext('webgl');
-cv.addEventListener('webglcontextlost', () => cv.classList.remove('has-webgl'));
-let prog, uT, uR, uM, uS, uK;
-if (gl) {
-  const vs = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
-  const fs = `precision highp float;
-  uniform float t,s,k;uniform vec2 r,m;
-  void main(){
-    vec2 px=gl_FragCoord.xy, uv=px/r;
-    vec2 d=px-m; float R=220.*k; float f=exp(-dot(d,d)/(R*R));
-    vec2 q=px;
-    q+=(m-.5*r)*.06;                 // whole grid drifts with the mouse (parallax)
-    q-=d*.32*f;                      // dots near the cursor are pushed outward
-    q+=vec2(t*6.,t*3.)*k;            // very slow ambient drift
-    float cell=16.*k;
-    vec2 g=mod(q,cell)-.5*cell;
-    float rad=(1.05+.9*f)*k;
-    float dotm=1.-smoothstep(rad-.4*k,rad+.6*k,length(g));
-    vec3 base=vec3(.027,.027,.04);
-    vec3 dc=mix(vec3(.12,.075,.23),vec3(.21,.13,.42),f);   // dark purple, a bit brighter near the cursor
-    vec3 col=mix(base,dc,dotm);
-    col*=1.-smoothstep(.35,1.35,length(uv-.5)*1.5);
-    col=mix(base,col,1.-clamp(s/r.y,0.,1.)*.16);
-    gl_FragColor=vec4(max(col,base*.6),1.);
-  }`;
-  const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
-  prog = gl.createProgram(); gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
-  gl.linkProgram(prog); gl.useProgram(prog);
-  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  uT = gl.getUniformLocation(prog,'t'); uR = gl.getUniformLocation(prog,'r'); uM = gl.getUniformLocation(prog,'m'); uS = gl.getUniformLocation(prog,'s'); uK = gl.getUniformLocation(prog,'k');
-}
-const DPR = Math.min(devicePixelRatio, 2); // full res: dot grid is cheap and needs crisp edges
-const resizeGL = () => { cv.width = innerWidth*DPR; cv.height = innerHeight*DPR; gl && gl.viewport(0,0,cv.width,cv.height); };
-addEventListener('resize', resizeGL); resizeGL();
-let gmx = innerWidth/2, gmy = innerHeight/2;
-
-/* ---------- Horizontal work ---------- */
-const work = $('#work'), stk = $('#work .sticky'), hz = $('#hz'), wIdx = $('#wIdx');
-
-/* ---------- Clock ---------- */
-const clock = $('#clock');
-setInterval(() => clock.textContent = (lang === 'zh' ? '本地时间 ' : 'Local time ') + new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'}), 1000);
-
-/* ---------- Main loop ---------- */
-let last = 0;
-function raf(t){
-  const dt = Math.min(64, t - last) / 16.67; last = t;
-  const prev = cur;
-  cur = reduced ? target : lerp(cur, target, 0.085);
-  if (Math.abs(cur-target) < .05) cur = target;
-  const vel = cur - prev;
-  scroller.style.transform = `translate3d(0,${-cur}px,0)`;
-
-  // cursor
-  cx = lerp(cx, mx, .16); cy = lerp(cy, my, .16);
-  cur1.style.transform = `translate(${cx}px,${cy}px)`;
-
-  // marquee reacts to scroll velocity
-  mqVel = lerp(mqVel, vel*0.6, .1);
-  mqX -= (1.2 + Math.abs(mqVel)) * dt * (mqVel < -0.05 ? -1 : 1);
-  const half = mq.scrollWidth/2;
-  if (mqX <= -half) mqX += half; if (mqX > 0) mqX -= half;
-  mq.style.transform = `translate3d(${mqX}px,0,0) skewX(${clamp(-mqVel*.6,-12,12)}deg)`;
-
-  // about words light up
-  const ar = about.getBoundingClientRect();
-  const prog2 = clamp((innerHeight*.85 - ar.top) / (ar.height + innerHeight*.4), 0, 1);
-  const lit = Math.floor(prog2 * words.length * 1.05);
-  words.forEach((w,i) => w.classList.toggle('on', i < lit));
-
-  // horizontal work scroll
-  const wr = work.getBoundingClientRect();
-  const wp = clamp(-wr.top / (wr.height - innerHeight), 0, 1);
-  stk.style.transform = `translate3d(0,${clamp(-wr.top,0,wr.height-innerHeight)}px,0)`;
-  const maxX = Math.max(0, hz.offsetWidth - work.clientWidth);
-  hz.style.transform = `translate3d(${-wp*maxX}px,0,0)`;
-  wIdx.textContent = String(Math.min(6, 1 + Math.floor(wp*6))).padStart(2,'0');
-  const skew = clamp(vel*.15, -6, 6);
-  $$('.card', hz).forEach(cd=>{ const r=cd.getBoundingClientRect(), o=clamp((r.left+r.width/2-innerWidth/2)/innerWidth,-1,1); $('.art img',cd).style.translate = `${-o*r.width*0.03}px 0`; });
-  hz.style.setProperty('--sk', skew);
-
-  // contact big text parallax
-  const ct = $('.contact .big');
-  const cr = ct.getBoundingClientRect();
-  const cp = clamp((innerHeight - cr.top) / (innerHeight * .35), 0, 1); // reaches 1 once the text is in the upper 65% of the screen, so it is never left half-slid (and clipped) at the page bottom
-  $$('.line>span', ct).forEach((s,i)=> s.style.transform = `translateX(${(1-cp)*(i?-20:20)}vw)`);
-
-  // shader
-  if (gl && !gl.isContextLost() && (cur < innerHeight * 1.6 || (wr.top < innerHeight && wr.bottom > 0))) {
-    gmx = lerp(gmx, mx, .08); gmy = lerp(gmy, my, .08);
-    gl.uniform1f(uT, t/1000); gl.uniform2f(uR, cv.width, cv.height);
-    gl.uniform2f(uM, gmx*DPR, (innerHeight-gmy)*DPR); gl.uniform1f(uS, cur*DPR); gl.uniform1f(uK, DPR);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-    if (!cv.classList.contains('has-webgl')) cv.classList.add('has-webgl');
-  }
-  requestAnimationFrame(raf);
-}
-requestAnimationFrame(raf);
-})();
-
-/* v17: hover disc follows the cursor (sets --dx/--dy on .stage) */
-document.addEventListener('pointermove', e => {
-  const st = e.target.closest && e.target.closest('a, .stage'); const s = st && (st.classList.contains('stage') ? st : st.querySelector('.stage'));
-  if (!s) return; const r = s.getBoundingClientRect();
-  s.style.setProperty('--dx', ((e.clientX - r.left) / r.width - .5) * r.width * .16 + 'px');
-  s.style.setProperty('--dy', ((e.clientY - r.top) / r.height - .5) * r.height * .16 + 'px');
-}, { passive: true });
-document.addEventListener('pointerout', e => { const a = e.target.closest && e.target.closest('a, .stage'); const s = a && (a.classList.contains('stage') ? a : a.querySelector('.stage')); if (s && !a.contains(e.relatedTarget)) { s.style.setProperty('--dx', '0px'); s.style.setProperty('--dy', '0px'); } });
-</script>
+    </section>
+  </main>
+  <footer><a class="wordmark" href="#home">MY Portfolio</a><span>2026</span></footer>
 </body>
 </html>
