@@ -150,7 +150,46 @@ section{position:relative;z-index:1;background:var(--bg)}
 .contact .big .line{display:block;overflow:hidden}
 .contact .big .line>span{display:inline-block}
 .contact .row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:3vh;margin-top:8vh}
-.circle-btn{width:clamp(140px,14vw,200px);aspect-ratio:1;border-radius:50%;background:var(--accent);color:#000;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:16px;text-align:center;line-height:1.2}
+.circle-btn{width:clamp(140px,14vw,200px);aspect-ratio:1;border-radius:50%;background:var(--accent);color:#000;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:16px;text-align:center;line-height:1.2}.circle-btn{border:0;font-family:inherit}
+#contact-panel{
+  position:fixed;inset:auto 4vw max(4vh,env(safe-area-inset-bottom)) auto;
+  margin:0;width:min(380px,92vw);padding:0;overflow:visible;
+  background:transparent;color:var(--fg);border:0;
+  animation:contact-in .35s var(--ease);
+}
+.contact-card{
+  max-height:92dvh;overflow:auto;padding:20px 24px 8px;
+  background:var(--bg);border:1px solid #ffffff40;border-radius:16px;
+  transition:transform .5s var(--ease),border-color .4s var(--ease),box-shadow .5s var(--ease);
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  #contact-panel:hover .contact-card{
+    transform:translateY(-6px);
+    border-color:#ffffff75;
+    box-shadow:0 16px 36px #0006;
+  }
+}
+@keyframes contact-in{from{opacity:0}}
+#contact-panel header,#contact-panel dl{animation:contact-rise .35s var(--ease)}
+@keyframes contact-rise{from{transform:translateY(14px)}}
+#contact-panel header,#contact-panel dl>div{display:grid;align-items:center;grid-template-columns:1fr auto;column-gap:12px}
+#contact-panel header{padding-bottom:16px}
+#contact-panel h2{font-size:24px;letter-spacing:-.03em;font-weight:600}
+#contact-panel h2::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);margin:0 10px 3px 0}
+#contact-panel dl>div{border-top:1px solid #ffffff26;padding:14px 0;row-gap:4px}
+#contact-panel dt{font-size:13px;color:#bdb9b1}
+#contact-panel dd{font-size:18px;overflow-wrap:anywhere;user-select:all}
+#contact-panel dd:empty{color:var(--muted)}
+#contact-panel button{font:inherit;font-size:13px;color:inherit;background:none;border:1px solid #ffffff40;border-radius:100px;min-height:40px;transition:transform .5s var(--ease),background .25s var(--ease),color .25s var(--ease)}
+#contact-panel header button{width:40px;font-weight:300;font-size:24px;line-height:1}
+.contact-close-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#contact-panel dl button{grid-column:2;grid-row:1/3;min-width:72px;padding:0 12px}
+#contact-panel button:is(:focus-visible,.copied):enabled{background:var(--accent);color:#000}
+@media (hover:hover){
+  #contact-panel button:hover:enabled{background:var(--accent);color:#000}
+  #contact-panel .cursor.hover{width:48px;height:48px;margin:-24px 0 0 -24px;background:transparent}
+}
+#contact-panel button:disabled{opacity:.45;cursor:default}
 .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2vh;color:var(--muted);font-size:13px;border-top:1px solid #222;padding-top:3vh;margin-top:10vh}
 .foot .socials{display:flex;gap:28px}
 .foot .socials a:hover{color:var(--accent)}
@@ -337,7 +376,23 @@ a:hover .stage + * h3,a:hover h3{color:var(--accent);transition:color .5s}
       <div class="big"><span class="line"><span data-i="b1">Let's work</span></span><span class="line"><span style="color:var(--accent)" data-i="b2">together</span></span></div>
       <div class="row">
         <a href="mailto:myrose2004@outlook.com" class="btn magnetic"><span>myrose2004@outlook.com</span></a>
-        <a href="mailto:myrose2004@outlook.com" class="circle-btn magnetic" data-i="circ">Get in<br>touch ↗</a>
+        <button type="button" class="circle-btn magnetic" popovertarget="contact-panel" data-i="circ">Get in<br>touch ↗</button>
+        <aside id="contact-panel" popover aria-labelledby="contact-title">
+          <div class="contact-card">
+            <header>
+              <h2 id="contact-title" data-i="contactTitle">Get in touch</h2>
+              <button type="button" class="magnetic" popovertarget="contact-panel" popovertargetaction="hide">
+                <span class="contact-close-label" data-i="closeContact">Close</span>
+                <span aria-hidden="true">×</span>
+              </button>
+            </header>
+            <dl>
+              <div><dt data-i="phone">Phone</dt><dd>+86 186 1078 9871</dd></div>
+              <div><dt data-i="rednote">RedNote</dt><dd>tyrl2004</dd></div>
+              <div><dt data-i="wechat">WeChat</dt><dd>myrose_2004</dd></div>
+            </dl>
+          </div>
+        </aside>
       </div>
     </div>
     <div class="foot">
@@ -374,6 +429,13 @@ const I18N_ZH = {
 "lCt": "#有想法？聊聊吧",
 "b1": "一起造个梦吧",
 "circ": "联系我 ↗",
+"contactTitle": "联系我",
+"closeContact": "关闭",
+"phone": "手机号",
+"rednote": "小红书号",
+"wechat": "微信号",
+"pendingContact": "待填写",
+"copyContact": "复制",
 "copy": "© 2026 李铭玥 · Lavarose",
 "f1": "全部作品",
 "allw": "全部 17 个作品 →",
@@ -414,6 +476,49 @@ const $ = (s, c=document) => c.querySelector(s), $$ = (s, c=document) => [...c.q
 const lerp = (a,b,t) => a+(b-a)*t, clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touch = matchMedia('(hover: none)').matches;
+
+/* ---------- Contact popover ---------- */
+const contactPanel = $('#contact-panel');
+$$('dd', contactPanel).forEach(field => {
+  const label = field.previousElementSibling;
+  const text = field.textContent.trim();
+  const value = label.dataset.i === 'phone' ? text.replace(/\s/g, '') : text;
+  const button = document.createElement('button');
+  button.className = 'magnetic';
+  button.type = 'button';
+  button.dataset.i = 'copyContact';
+  button.textContent = 'Copy';
+  button.setAttribute('aria-live', 'polite');
+  label.id = 'contact-' + label.dataset.i;
+  button.setAttribute('aria-describedby', label.id);
+  field.after(button);
+  if (!value) {
+    field.dataset.i = 'pendingContact';
+    field.textContent = 'Pending';
+    button.disabled = true;
+    return;
+  }
+
+  let resetTimer;
+  function resetCopy() {
+    clearTimeout(resetTimer);
+    button.classList.remove('copied');
+    button.textContent = lang === 'zh' ? I18N_ZH.copyContact : EN.copyContact;
+  }
+  contactPanel.addEventListener('toggle', resetCopy);
+  button.addEventListener('click', async () => {
+    resetCopy();
+    try {
+      await navigator.clipboard.writeText(value);
+      button.classList.add('copied');
+      button.textContent = lang === 'zh' ? '已复制' : 'Copied';
+    } catch {
+      window.getSelection().selectAllChildren(field);
+      button.textContent = lang === 'zh' ? '请手动复制' : 'Copy manually';
+    }
+    resetTimer = setTimeout(resetCopy, 2000);
+  });
+});
 
 /* ---------- i18n: capture English, split helpers, apply ---------- */
 const EN = {}; $$('[data-i]').forEach(el => EN[el.dataset.i] = el.innerHTML);
@@ -523,6 +628,19 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
 
 /* ---------- Cursor ---------- */
 const cur1 = $('.cursor'), dot = $('.cursor-dot');
+// Native popovers paint above the page cursor, regardless of z-index.
+if (!touch) {
+  const restoreCursor = () => {
+    if (cur1.parentNode !== contactPanel) return;
+    cur1.classList.remove('hover');
+    document.body.prepend(cur1, dot);
+  };
+  contactPanel.addEventListener('mouseenter', () => contactPanel.append(cur1, dot));
+  contactPanel.addEventListener('mouseleave', restoreCursor);
+  contactPanel.addEventListener('beforetoggle', event => {
+    if (event.newState === 'closed') restoreCursor();
+  });
+}
 let mx = innerWidth/2, my = innerHeight/2, cx = mx, cy = my;
 addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate(${mx}px,${my}px)`; });
 const h1 = $('.hero h1');
@@ -534,10 +652,12 @@ $$('a,button,.card').forEach(el => {
 
 /* ---------- Magnetic ---------- */
 if (!touch) $$('.magnetic').forEach(el => {
+  const inPanel = contactPanel.contains(el);
+  if (inPanel && reduced) return;
   el.addEventListener('mousemove', e => {
     const r = el.getBoundingClientRect();
     const x = e.clientX - r.left - r.width/2, y = e.clientY - r.top - r.height/2;
-    el.style.transform = `translate(${x*.35}px,${y*.45}px)`;
+    el.style.transform = `translate(${x*(inPanel ? .14 : .35)}px,${y*(inPanel ? .2 : .45)}px)`;
   });
   el.addEventListener('mouseleave', () => el.style.transform = '');
 });
