@@ -7,7 +7,7 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const touch = matchMedia('(hover: none)').matches;
 const page = document.body.dataset.page || '';
-const ORIG = 'https://lavarose04.github.io/portfolio/';
+const ORIG = 'https://lavarose04.github.io/portfolio-v2/';
 
 /* ---------- inject shared chrome ---------- */
 document.body.insertAdjacentHTML('afterbegin', `
