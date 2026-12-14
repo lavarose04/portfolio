@@ -176,8 +176,29 @@ body[data-project] .case-cover-mask{overflow:hidden}
 
 .review-poster-stills{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
 .review-poster-stills .fr img{width:100%;height:auto}
-.review-gallery.book-spreads{grid-template-columns:repeat(2,minmax(0,1fr))}
-.review-gallery.book-spreads .fr img{width:100%;height:auto;max-height:none}
+.review-gallery.book-spreads{grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.book-spreads figcaption{grid-column:1/-1;text-align:center}
+/* Frame the masked spreads without the empty outer margins of each sheet. */
+.book-spreads .fr{aspect-ratio:852/456;position:relative;overflow:hidden}
+.review-gallery.book-spreads .fr img{
+  position:absolute;width:112.676%;max-width:none;height:auto;max-height:none;
+  left:-6.1%;top:-4.4%;
+}
+.book-reader .vp{margin:0 auto;padding:0;width:min(100%,105vh,1080px)}
+.book-reader .rail{display:grid;gap:0}
+.book-reader .slide{grid-area:1/1;width:100%;min-width:0}
+.book-reader .slide:not(.on){visibility:hidden;transform:none}
+.book-reader .slide .fr{aspect-ratio:3/2}
+.book-reader .slide .fr img{width:100%;height:100%;object-fit:contain}
+.book-reader .ctl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(10px,3vw,36px)}
+.book-reader .dots{justify-self:center;width:min(100%,360px)}
+.book-reader .dots i{flex:1;width:auto;transition:background .3s,flex-grow .35s var(--ez-out)}
+.book-reader .dots i.on{width:auto;flex-grow:2}
+@media(max-width:600px){
+  .book-reader .dots{gap:3px}
+  .book-reader .ctl button{width:44px;height:44px}
+  .book-reader .ctl .arw{gap:6px}
+}
 .review-gallery.gashapon-opening{width:min(100%,45vh)}
 .review-gallery.gashapon-opening .fr img{display:block;width:100%;height:auto;max-height:none;border-radius:inherit}
 .jiwa-models{margin:clamp(42px,8vh,90px) auto 0;max-width:1100px}

@@ -49,7 +49,9 @@ const carousels = $$('.m-drag').map(m => {
   dots.innerHTML = slides.map(() => '<i></i>').join('');
   const st = { x: 0, target: 0, idx: 0, down: false, sx: 0, st: 0, v: 0, lastX: 0 };
   const centered = m.hasAttribute('data-center');
+  const single = m.hasAttribute('data-single');
   const pos = i => {
+    if (single) return 0;
     const offset = slides[i].offsetLeft - slides[0].offsetLeft;
     return centered ? (rail.clientWidth - slides[i].offsetWidth) / 2 - offset : -offset;
   };
@@ -59,14 +61,25 @@ const carousels = $$('.m-drag').map(m => {
   const go = i => { st.idx = clamp(i, 0, maxI()); st.target = pos(st.idx); if (reduced) align(); update(); };
   const update = () => { slides.forEach((s, i) => s.classList.toggle('on', i === st.idx)); $$('i', dots).forEach((d, i) => d.classList.toggle('on', i === st.idx)); cnt.textContent = String(st.idx + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0'); };
   vp.addEventListener('pointerdown', e => { st.down = true; st.sx = e.clientX; st.st = st.x; st.lastX = e.clientX; st.v = 0; vp.setPointerCapture(e.pointerId); });
-  vp.addEventListener('pointermove', e => { if (!st.down) return; st.v = e.clientX - st.lastX; st.lastX = e.clientX; st.target = st.st + (e.clientX - st.sx) * 1.1; });
-  const up = () => { if (!st.down) return; st.down = false;
+  vp.addEventListener('pointermove', e => { if (!st.down || single) return; st.v = e.clientX - st.lastX; st.lastX = e.clientX; st.target = st.st + (e.clientX - st.sx) * 1.1; });
+  const up = e => { if (!st.down) return; st.down = false;
+    if (single) {
+      if (e.type === 'pointercancel') return;
+      const distance = st.sx - e.clientX;
+      if (Math.abs(distance) > 32) go(st.idx + Math.sign(distance));
+      else if (Math.abs(distance) < 6) $('img', slides[st.idx]).click();
+      return;
+    }
     const proj = st.target + st.v * 12; // throw with inertia, then snap to the nearest slide
     let best = 0, bd = 1e9; slides.forEach((s, i) => { const d = Math.abs(pos(i) - proj); if (d < bd) { bd = d; best = i; } }); go(best); };
   vp.addEventListener('pointerup', up); vp.addEventListener('pointercancel', up);
   vp.addEventListener('mouseenter', () => setLabel(Site.t('拖动', 'DRAG'))); vp.addEventListener('mouseleave', () => setLabel(''));
   $('.prev', m).onclick = () => go(st.idx - 1); $('.next', m).onclick = () => go(st.idx + 1);
-  m.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(st.idx - 1); if (e.key === 'ArrowRight') go(st.idx + 1); });
+  m.addEventListener('keydown', e => {
+    if (lb.classList.contains('on')) return;
+    if (e.key === 'ArrowLeft') go(st.idx - 1);
+    if (e.key === 'ArrowRight') go(st.idx + 1);
+  });
   update();
   align();
   return {
