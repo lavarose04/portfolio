@@ -12,7 +12,7 @@ sh .agents/skills/portfolio-update/scripts/sync.sh
 
 - 普通克隆直接同步当前仓库的 main。仅当本地另有 local-draft 分支和独立 main 工作树时，脚本才从草稿目录转到 `output/github-main/`。以成功输出的目录和提交为准。
 - 如果网络失败，排查后重试。若分支或仓库不符、存在本地改动或提交分叉，先检查差异并保留现场。不要强制覆盖、自动暂存或推送。未核实远端时不得声称已同步。
-- 若同步更新了本文件，重新读取后再继续。若本地安装了 `portfolio-update` 技能，新增或修改案例时一并遵循它。
+- 新增作品、从链接更新案例或续改预览时使用仓库内的 `$portfolio-update`。若未自动发现，直接读取 [技能说明](.agents/skills/portfolio-update/SKILL.md)。若同步更新了本文件或技能，先重读最新版本。
 
 ## 预览与发布
 

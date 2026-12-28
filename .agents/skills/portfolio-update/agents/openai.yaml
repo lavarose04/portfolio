@@ -1,0 +1,4 @@
+interface:
+  display_name: "作品集更新"
+  short_description: "读取项目链接，完成双语案例排版和多端检查，交付本地预览"
+  default_prompt: "请用 $portfolio-update 将这个项目加入作品集，先给我本地预览。"
