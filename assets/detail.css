@@ -5,6 +5,7 @@
 .review-main{min-width:0}
 .review-lead{font-size:clamp(24px,2.8vw,46px)}
 .review-copy{max-width:38em;margin-top:clamp(20px,4vh,46px)}
+html[lang="en"] .review-copy p{text-wrap:pretty}
 .review-copy p+p{margin-top:1em}
 .review-link{margin-top:1.3em;color:var(--accent)}
 .review-link a:focus-visible,.review-link a:hover{text-decoration:underline}
@@ -63,7 +64,9 @@ body[data-project] .case-cover-mask{overflow:hidden}
 .review-drag .slide .fr{display:grid;place-items:center;background:transparent}
 .review-drag .slide img{object-fit:contain;width:auto;max-width:100%;height:auto;max-height:100%;margin:auto}
 .review-drag .slide{opacity:1}
-.review-drag .slide:not(.on){opacity:.45}
+.review-drag .slide:not(.on){opacity:1}
+.review-drag .slide .fr{transition:opacity .6s var(--ez-out)}
+.review-drag .slide:not(.on) .fr{opacity:.45}
 .review-drag .ctl .next{padding:0}
 .review-drag:focus-visible,.project-switch a:focus-visible,.review-drag button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .review-drag .cnt{white-space:nowrap}
@@ -157,6 +160,7 @@ body[data-project] .case-cover-mask{overflow:hidden}
 .jiwa-exhibition-mosaic figure:last-child{grid-column:3/-1}
 .jiwa-exhibition-mosaic .fr{aspect-ratio:4/3}
 .jiwa-exhibition-mosaic figure:last-child .fr{aspect-ratio:8/3}
+.jiwa-exhibition-mosaic figure:last-child .fr img{object-position:center 90%}
 .jiwa-exhibition-mosaic .fr img{width:100%;height:100%;object-fit:cover}
 @media(max-width:760px){
   [data-project] .m-hero .t-display{font-size:clamp(32px,9.3vw,64px)}

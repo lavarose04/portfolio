@@ -7,73 +7,7 @@
   <link rel="icon" href="assets/favicon.ico" sizes="16x16 32x32 48x48">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" sizes="any">
 <link rel="stylesheet" href="assets/site.css">
-<style>
-.head{padding:22vh 4vw 6vh;display:grid;grid-template-columns:1fr auto;align-items:end;gap:4vw}
-.head h1{font-size:clamp(64px,15vw,260px);font-weight:700;letter-spacing:-.065em;line-height:.86;text-transform:uppercase}
-html[lang=zh-CN] .head h1{-webkit-text-stroke:.015em currentColor;letter-spacing:-.01em;line-height:1}
-.head .count{text-align:right;font-size:14px;color:var(--muted);line-height:1.6}
-.head .count b{display:block;font-size:clamp(48px,6vw,96px);color:var(--fg);letter-spacing:-.05em;line-height:1}
-.head .label{margin-bottom:3vh;grid-column:1/-1}
-
-/* toolbar */
-.bar{position:sticky;top:0;z-index:20;padding:84px 4vw 16px;background:rgba(7,7,10,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #18181c;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
-.filters{display:flex;flex-wrap:wrap;gap:8px}
-.chip{position:relative;padding:10px 16px;border-radius:100px;border:1px solid #2a2a30;background:rgba(7,7,10,.6);font-size:13px;display:flex;gap:8px;align-items:baseline;transition:border-color .3s,color .3s,background .4s var(--ease)}
-.chip sup{font-size:10px;color:var(--muted);transition:color .3s}
-.chip:hover{border-color:#555}
-.chip.on{background:var(--accent);border-color:var(--accent);color:#000}
-.chip.on sup{color:#000}
-.tools{display:flex;gap:12px;align-items:center}
-.search{position:relative;display:flex;align-items:center;border-bottom:1px solid #333;padding:8px 0;min-width:240px;transition:border-color .3s}
-.search:focus-within{border-color:var(--accent)}
-.search input{background:none;border:0;outline:0;width:100%;font-size:14px;padding-left:26px}
-.search input::placeholder{color:#5d5c63}
-.search svg{position:absolute;left:0;width:16px;height:16px;stroke:var(--muted)}
-.view{display:flex;border:1px solid #2a2a30;border-radius:100px;padding:3px}
-.view button{background:none;border:0;padding:7px 14px;border-radius:100px;font-size:12px;color:var(--muted);transition:background .4s var(--ease),color .3s}
-.view button.on{background:var(--fg);color:#000}
-
-/* grid */
-.results{padding:4vh 4vw 0;min-height:60vh}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6vh 1.6vw}
-.item{display:block}
-.item .cv{aspect-ratio:4/5}
-.item .mt{border-top:1px solid var(--line);padding-top:16px}
-.item .cv .no{position:absolute;left:0;top:0;font-size:13px;letter-spacing:.08em;color:var(--muted);line-height:1;font-variant-numeric:tabular-nums}
-.item .tg{display:block;margin-top:8px;color:var(--muted);font-size:13px;font-weight:400;letter-spacing:0}
-.item .cv .go{position:absolute;right:16px;top:16px;width:44px;height:44px;border-radius:50%;background:var(--accent);color:#000;display:flex;align-items:center;justify-content:center;transform:scale(0) rotate(-45deg);transition:transform .6s var(--ease)}
-.item:hover .cv .go{transform:scale(1) rotate(0)}
-.item .mt{display:flex;justify-content:space-between;gap:16px;margin-top:18px;align-items:baseline}
-.item h3{font-size:clamp(18px,1.6vw,26px);font-weight:600;letter-spacing:-.03em;line-height:1.1}
-html[lang=zh-CN] .item h3{font-weight:600;letter-spacing:-.01em}
-.item h3 .en{display:block;color:var(--muted);font-size:.7em;margin-top:4px}
-.item .mt small{color:var(--muted);font-size:13px;white-space:nowrap;text-align:right;line-height:1.4}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
-
-/* list */
-.list{border-top:1px solid var(--line)}
-.row{position:relative;display:grid;grid-template-columns:70px 1fr 260px 100px 40px;align-items:center;gap:2vw;padding:3.2vh 0;border-bottom:1px solid var(--line);overflow:hidden}
-.row::before{content:"";position:absolute;inset:0;background:var(--fg);transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease)}
-.row>*{position:relative;z-index:1;transition:color .35s,transform .55s var(--ease)}
-.row:hover::before{transform:scaleY(1)}
-.row:hover>*{color:#000}
-.row:hover h3{transform:translateX(1.5vw)}
-.row .n{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
-.row h3{font-size:clamp(24px,3.4vw,54px);font-weight:600;letter-spacing:-.04em;line-height:1}
-html[lang=zh-CN] .row h3{font-weight:600;letter-spacing:-.01em}
-.row h3 .en{font-size:.42em;color:var(--muted);margin-left:.5em;letter-spacing:-.01em}
-.row .c,.row .y{color:var(--muted);font-size:14px}
-.row .ar{font-size:22px;transform:rotate(-45deg)}
-.row:hover .ar{transform:rotate(0)}
-@media(max-width:900px){.row{grid-template-columns:44px 1fr 70px}.row .c,.row .ar{display:none}}
-.preview{position:fixed;top:0;left:0;width:300px;aspect-ratio:4/5;pointer-events:none;z-index:40;opacity:0;transform:scale(.6);transition:opacity .35s,transform .5s var(--ease)}
-.preview.on{opacity:1;transform:scale(1)}
-.preview img{width:100%;height:100%;object-fit:contain}
-
-@media (hover:none){.preview{display:none}}
-.empty{padding:14vh 0;text-align:center;color:var(--muted);font-size:18px}
-.empty b{display:block;font-size:clamp(40px,6vw,90px);color:var(--fg);letter-spacing:-.04em;margin-bottom:2vh}
-</style>
+<link rel="stylesheet" href="assets/work.css">
 </head>
 <body data-page="work">
 <main>
@@ -93,93 +27,11 @@ html[lang=zh-CN] .row h3{font-weight:600;letter-spacing:-.01em}
 
   <section class="results" id="results"></section>
 </main>
-<div class="preview" id="pv"><img alt=""></div>
+<div class="preview" id="pv" aria-hidden="true"><img src="data:image/gif;base64,R0lGODlhAQABAPAAAP///wAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw==" alt=""></div>
 
 <script src="data/projects.js"></script>
-<script>
-window.PAGE_ZH = {
-  lab: '#作品检索 · 2024 — 2026',
-  h1: '全部<span class="outline">作品</span>',
-  cntL: '个项目',
-  vGrid: '网格', vList: '列表'
-};
-</script>
+<script src="assets/work-labels.js"></script>
 <script src="assets/site.js"></script>
-<script>
-(() => {
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const P = window.PROJECTS, C = window.CATS, T = (z, e) => Site.t(z, e);
-const params = new URLSearchParams(location.search);
-let type = params.get('type') || 'all', q = params.get('q') || '', view = params.get('view') || 'grid';
-const catName = id => { const c = C.find(c => c.id === id); return c ? T(c.zh, c.en) : ''; };
-const idx = p => String(P.indexOf(p) + 1).padStart(2, '0');
-const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-
-function matches(p) {
-  if (type !== 'all' && p.cat !== type) return false;
-  if (!q) return true;
-  const c = C.find(c => c.id === p.cat);
-  const hay = [p.zh, p.en, p.date, c.zh, c.en, ...p.tags.flat(), ...p.sum].join(' ').toLowerCase();
-  return q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
-}
-function renderFilters() {
-  const all = [{ id: 'all', zh: '全部', en: 'All' }, ...C];
-  $('#filters').innerHTML = all.map(c => {
-    const n = c.id === 'all' ? P.length : P.filter(p => p.cat === c.id).length;
-    return `<button class="chip ${type === c.id ? 'on' : ''}" data-t="${c.id}">${T(c.zh, c.en)}<sup>${n}</sup></button>`;
-  }).join('');
-  $('#q').placeholder = T('搜索项目、年份、标签…', 'Search projects, years, tags…');
-  $$('.view button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
-}
-const CV = p => p.c45 || p.cover.replace('img/', 'img/c45/').replace('.svg', '.webp');
-function card(p) {
-  return `<a class="item reveal" href="${p.page || 'project.html?id=' + p.id}">
-    <div class="cv stage"><img src="${CV(p)}" alt="${esc(T(p.zh, p.en))}" loading="lazy">
-      <div class="no">${idx(p)}</div><div class="go">↗</div></div>
-    <div class="mt"><h3>${T(p.zh, p.en)}<span class="tg">${p.tags.map(t => T(t[0], t[1])).join(' · ')}</span></h3><small>${p.date}<br>${catName(p.cat)}</small></div></a>`;
-}
-function row(p) {
-  return `<a class="row" href="${p.page || 'project.html?id=' + p.id}" data-id="${p.id}"><span class="n">${idx(p)}</span>
-    <h3>${T(p.zh, p.en)}</h3><span class="c">${catName(p.cat)}</span><span class="y">${p.date}</span><span class="ar">→</span></a>`;
-}
-function render(animate = true) {
-  const list = P.filter(matches);
-  $('#cnt').textContent = list.length;
-  const box = $('#results');
-  const draw = () => {
-    box.innerHTML = !list.length
-      ? `<div class="empty"><b>${T('没有找到', 'Nothing here')}</b>${T('换个关键词或方向试试。', 'Try another keyword or category.')}</div>`
-      : view === 'grid' ? `<div class="grid">${list.map(card).join('')}</div>` : `<div class="list">${list.map(row).join('')}</div>`;
-    if (view === 'list') $$('.row').forEach((r, i) => r.animate([{ opacity: 0, transform: 'translateY(30px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: i * 35, easing: 'cubic-bezier(.16,1,.3,1)', fill: 'backwards' }));
-    Site.observe($$('.reveal'));
-  };
-  if (animate && box.children.length) box.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' }).finished.then(() => { draw(); box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, fill: 'forwards' }); });
-  else draw();
-  const u = new URLSearchParams(); if (type !== 'all') u.set('type', type); if (q) u.set('q', q); if (view !== 'grid') u.set('view', view);
-  history.replaceState(null, '', location.href.split(/[?#]/)[0] + (u.toString() ? '?' + u : ''));
-}
-
-$('#filters').addEventListener('click', e => { const b = e.target.closest('.chip'); if (!b) return; type = b.dataset.t; renderFilters(); render(); });
-$('#q').value = q;
-let qt; $('#q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { q = e.target.value.trim(); render(); }, 160); });
-$('.view').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.v === view) return; view = b.dataset.v; renderFilters(); render(); });
-
-/* list hover preview that follows the cursor */
-const pv = $('#pv'), pvi = pv.querySelector('img');
-let px = 0, py = 0, tx = 0, ty = 0, vx = 0;
-document.addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; });
-$('#results').addEventListener('mouseover', e => {
-  const r = e.target.closest('.row'); if (!r) { pv.classList.remove('on'); return; }
-  const p = P.find(p => p.id === r.dataset.id); if (pvi.getAttribute('src') !== CV(p)) pvi.src = CV(p);
-  pv.classList.add('on');
-});
-$('#results').addEventListener('mouseleave', () => pv.classList.remove('on'));
-(function loop() { const nx = px + (tx - px) * .14; vx = nx - px; px = nx; py += (ty - py) * .14;
-  pv.style.translate = `${px + 40}px ${py - 180}px`; pv.style.rotate = `${Math.max(-12, Math.min(12, vx * .6))}deg`; requestAnimationFrame(loop); })();
-
-Site.onLang(() => { renderFilters(); render(false); const h = $('.head h1 .line'); Site.split(h); Site.animate(h, 200); document.title = T('作品检索 — 李铭玥 Lavarose', 'Archive — Li Mingyue (Lavarose)'); });
-Site.start();
-})();
-</script>
+<script src="assets/work.js"></script>
 </body>
 </html>
