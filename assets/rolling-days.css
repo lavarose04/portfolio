@@ -1,0 +1,123 @@
+[data-project="rolling-days"] .review-video video {height:auto;aspect-ratio:16/9}
+[data-project="rolling-days"] .case-cover img {filter:none}
+.rd-cards {display:grid;grid-template-columns:minmax(0,1fr);max-width:366px;margin-inline:auto}
+.rd-card {display:grid;gap:18px;text-align:left;perspective:900px;background:none;border:none;color:inherit;cursor:pointer}
+.rd-card:focus-visible {outline:2px solid var(--accent);outline-offset:8px}
+.rd-flip {display:grid;transform-style:preserve-3d;transition:transform .56s var(--ez-io)}
+body[data-project="rolling-days"] main .rd-flip img {grid-area:1/1;width:100%;height:auto;backface-visibility:hidden;border-radius:0;image-rendering:pixelated}
+.rd-flip img+img {transform:rotateY(180deg)}
+.rd-card[aria-pressed="true"] .rd-flip {transform:rotateY(180deg)}
+.rd-card:is(:hover,:focus-visible) .t-cap, .rd-card[aria-pressed="true"] .t-cap {color:var(--accent)}
+.rd-card[aria-pressed="false"] .rd-back, .rd-card[aria-pressed="true"] .rd-front {display:none}
+.rd-end {text-align:center;margin-top:6vh}
+@media(max-width:760px){
+  [data-project="rolling-days"] .m-hero {padding-top:clamp(98px,13vh,128px)}
+  [data-project="rolling-days"] .m-hero .crumb {margin-bottom:30px}
+  [data-project="rolling-days"] .m-hero .sub {margin-top:14px}
+  [data-project="rolling-days"] .m-hero .case-meta {margin-top:32px;padding-top:16px;row-gap:14px}
+  [data-project="rolling-days"] .m-hero .acts {margin-top:24px}
+}
+[data-project="rolling-days"] .rd-card {width:100%;min-width:0}
+[data-project="rolling-days"] .rd-card .rd-flip {min-width:0}
+.rd-achievements {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr);gap:4vw;align-items:center;max-width:1280px;margin:auto}
+.rd-catalog {min-width:0}
+.rd-icons {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,.72vw,13px)}
+.rd-icons button {position:relative;cursor:pointer;aspect-ratio:1;min-width:0;display:grid;place-items:center;color:var(--ink);background:#183a30;border:2px solid transparent;border-radius:0;transition:background .2s,border-color .2s}
+.rd-icons button:is(:hover,[aria-pressed="true"]) {background:#295446;border-color:var(--ink)}
+.rd-icons button:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.rd-icons svg {width:64%;height:auto;shape-rendering:crispEdges}
+.rd-hidden {position:absolute;clip-path:inset(50%);white-space:nowrap;overflow:hidden;width:1px;height:1px}
+.rd-help {padding-top:18px;min-height:7em}
+.rd-help strong {display:block;font-size:1.13em;color:var(--fg);font-weight:550;margin-bottom:4px}
+
+[data-project="rolling-days"] main [hidden] {display:none!important}
+[data-project="rolling-days"] .spec-btn {position:static;margin:20px 4vw}
+[data-project="rolling-days"] .review-main {max-width:48rem}
+[data-project="rolling-days"] .review-copy {max-width:45em;text-wrap:pretty}
+.rd-invite {margin-top:20px;text-wrap:pretty}
+.m-hero .rd-invite+.case-meta {margin-top:4vh}
+.rd-link {display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--muted);font-size:14px;line-height:1.4;background:transparent;border:0;cursor:pointer}
+.rd-link:hover,.rd-link[aria-pressed=true],.rd-link:focus-visible {color:var(--accent)}
+.rd-link:focus-visible,[data-project="rolling-days"] [data-zoom]:focus-visible {outline:2px solid var(--accent);outline-offset:-2px}
+.rd-cinema {width:min(100%,1080px,128vh);justify-self:center}
+.rd-switch,.rd-shortcuts {display:flex;gap:clamp(18px,2vw,36px);align-items:center;flex-wrap:wrap}
+.rd-switch {margin-bottom:16px;border-bottom:1px solid var(--line)}
+.rd-switch button {position:relative;font-size:16px}
+.rd-switch [aria-pressed=true]:after {content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:var(--accent)}
+[data-project="rolling-days"] .review-video {width:100%}
+.rd-cinema figcaption {font-size:14px;color:var(--muted)}
+.rd-cinema:not(.ready) .rd-switch {display:none}
+.rd-cinema:not(.ready) figure+figure {margin-top:24px}
+
+.rd-photo {min-width:0;align-self:start}
+.rd-stage {display:grid;aspect-ratio:16/9;align-items:center}
+.rd-stage .fr {height:100%;min-height:0;position:relative}
+.rd-stage #rd-frame {position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.rd-cards {width:min(80%,366px)}
+.rd-shortcuts {padding-top:6px}
+.rd-shortcuts button {color:#c6c2ba}
+.rd-shortcuts button[aria-pressed=true],.rd-shortcuts button:hover {color:var(--accent)}
+.rd-help strong {display:flex;align-items:baseline;gap:10px}
+.rd-help strong:before {content:attr(data-index);color:var(--muted);font-size:13px;font-weight:400;font-variant-numeric:tabular-nums}
+.rd-memories {align-items:center;padding-bottom:6vh}
+.rd-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3.2vw,64px);width:min(100%,1280px);margin-inline:auto}
+.rd-pair article {min-width:0}
+.rd-pair h4 {font-size:clamp(22px,2vw,32px);margin:clamp(20px,2vw,34px) 0 15px}
+.rd-pair .t-body {text-wrap:pretty;max-width:34em}
+.rd-pair .t-body p+p {margin-top:.7em}
+.rd-pair .rd-link {color:var(--accent);margin-top:10px}
+.rd-pair .rd-link:hover {color:var(--fg)}
+.rd-remember:after {content:"↗";font-size:1.1em}
+.rd-remember[aria-pressed=true]:after {content:"↖"}
+.rd-keepsake {background:#213d30;aspect-ratio:8/5}
+.rd-keepsake img {width:100%;height:100%;object-fit:contain}
+.rd-listen {gap:12px}
+.rd-sound {width:0;height:0;border-block:6px solid transparent;border-left:10px solid}
+.rd-listen.playing .rd-sound {width:10px;height:12px;border:0;border-inline:3px solid}
+.rd-time {font-size:13px;color:#aba9a1;font-variant-numeric:tabular-nums}
+.rd-pair audio {width:min(100%,340px);margin-top:18px}
+[data-project="rolling-days"] [data-zoom] {cursor:zoom-in}
+@media(hover:hover) {
+  [data-project="rolling-days"]:has(:is(.rd-link,.rd-card,.rd-icons button,video):hover) :is(.cursor,.cursor-dot) {visibility:hidden}
+}
+@media(max-width:920px){
+  .rd-achievements {grid-template-columns:1fr;gap:20px;max-width:660px}
+  .rd-catalog {width:min(100%,440px);margin:auto}
+  .rd-help {min-height:7.6em}
+  .rd-shortcuts {justify-content:center}
+  .rd-end {margin-top:2vh}
+}
+@media(max-width:760px){
+  .rd-pair {grid-template-columns:1fr;gap:60px}
+  .rd-link {font-size:14px}
+  .rd-switch {margin-bottom:12px}
+  .rd-invite {margin-top:14px}
+  .rd-stage {min-height:164px}
+  .rd-card {gap:8px}
+  .rd-shortcuts {padding:0;gap:16px}
+  .rd-card .t-cap {font-size:12px}
+  .rd-achievements {gap:14px}
+  .rd-memories {padding-bottom:2vh}
+  [data-project="rolling-days"] .review-index h2 {font-size:14px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .rd-flip,.rd-icons button {transition:none}
+}
+/* Keep the fixed navigation legible as text and stills pass under it. */
+[data-project="rolling-days"] nav {mix-blend-mode:normal;background:linear-gradient(to bottom,#07070afa 0%,#07070af5 62%,#07070adb 77%,transparent)}
+[data-project="rolling-days"] .lb[data-single=true] :is(.p,.n,.cnt) {display:none}
+[data-project="rolling-days"] .lb button:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.rd-guide {font-size:14px;line-height:1.5;color:#bbb8b1;margin-bottom:12px}
+.rd-name {white-space:nowrap}
+html[lang=zh-CN] [data-project="rolling-days"] .review-copy p {text-wrap:pretty}
+@media(max-width:920px){
+  .rd-guide {text-align:center}
+}
+@media(max-width:760px){
+  [data-project="rolling-days"] nav {padding-block:16px 24px}
+  [data-project="rolling-days"] .lb .p,[data-project="rolling-days"] .lb .n {top:auto;bottom:18px}
+  [data-project="rolling-days"] .lb img {max-width:96vw;max-height:70vh}
+  .rd-cards {width:min(78%,298px)}
+}
+#rd-flower {object-fit:cover}
+html[lang=zh-CN] .rd-pair p {text-wrap:pretty}

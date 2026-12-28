@@ -32,7 +32,7 @@ const I18N_ZH = {
 "copyContact": "复制",
 "copy": "© 2026 李铭玥 · Lavarose",
 "f1": "全部作品",
-"allw": "全部 17 个作品 →",
+"allw": "全部 18 个作品 →",
 "f2": "简历",
 "f3": "邮箱",
 "b2": "Let's work together",

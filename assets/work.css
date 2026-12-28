@@ -63,3 +63,17 @@ html[lang=zh-CN] .row h2{font-weight:600;letter-spacing:-.01em}
 @media (hover:none){.preview{display:none}}
 .empty{padding:14vh 0;text-align:center;color:var(--muted);font-size:18px}
 .empty b{display:block;font-size:clamp(40px,6vw,90px);color:var(--fg);letter-spacing:-.04em;margin-bottom:2vh}
+
+.item[href="case-rolling-days.html"] .cv img {padding:14% 12%;object-fit:contain}
+.item[href="case-rolling-days.html"] .cv .go {z-index:2}
+
+/* Keep both columns visible when a project title and discipline cannot fit side by side. */
+@media(max-width:640px){
+  .grid {grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4vw}
+  .grid .item .mt {flex-direction:column;gap:8px;align-items:stretch}
+  .grid .item .mt small {white-space:normal;text-align:left}
+  .grid h2 {overflow-wrap:anywhere}
+  .tools {width:100%}
+  .search {min-width:0;flex:1}
+  .view {flex-shrink:0}
+}

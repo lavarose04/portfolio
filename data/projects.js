@@ -10,6 +10,8 @@ window.CATS = [
   { id: 'space',   zh: '装置与空间',     en: 'Installation & Space' }
 ];
 window.PROJECTS = [
+  { id: 'rolling-days', zh: '在情人坡打滚', en: 'Rolling Days', date: '2026.12', cat: 'digital', cover: 'img/rolling-days.webp', page: 'case-rolling-days.html',
+    tags: [['游戏', 'Game'], ['3D', '3D']], sum: ['在清华的情人坡滚下草地，或是躺上五分钟，什么也不做。', 'Roll down Lovers’ Slope at Tsinghua or spend five minutes in the grass doing nothing.'] },
   { id: 'zhang-chun-xia-poster', zh: '张春霞相当一般 · 交互海报', en: 'Zhang Chunxia · Interactive Poster', date: '2026.10', cat: 'digital', cover: 'img/poster.webp', page: 'case-zhang-chun-xia-poster.html',
     tags: [['交互', 'Interactive'], ['海报', 'Poster']], sum: ['一组可以被点击、被打扰的交互海报。', 'A set of posters that react when you poke them.'] },
   { id: 'zhang-chun-xia', zh: '张春霞相当一般', en: 'Poems By Sun Yitong', date: '2026.10', cat: 'book', cover: 'img/zcx-book.webp', page: 'case-zhang-chun-xia.html',
