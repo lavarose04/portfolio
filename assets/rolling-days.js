@@ -56,28 +56,28 @@
   const card = $('.rd-card');
   const frame = $('#rd-frame');
   const dir = 'media/details/rolling-days/';
-  // Badge numbers match the game album. A missing still falls back to the in-game wall.
-  const photos = {
-    0:'group.webp',1:'trees.webp',2:'bird.webp',5:'fly.webp',
-    6:'guard.webp',9:'radio.jpg',10:'radio.jpg',11:'rainroll.webp',12:'souvenir.webp',
-    14:'desk.webp',16:'desk.webp',18:'return.webp',19:'desk.webp',20:'group.webp',
-    21:'return.webp',23:'rest.jpg'
-  };
-  const description = i => document.getElementById('badge-' + i);
+  const description = i => document.getElementById(badges[i].getAttribute('aria-controls'));
+  frame.addEventListener('load', () => { frame.style.visibility = ''; });
+  frame.addEventListener('error', () => { frame.style.visibility = ''; });
   function selectBadge(index) {
     badges.forEach((button, i) => {
       pressed(button, i === index);
       description(i).hidden = i !== index;
     });
     shortcuts.forEach(button => pressed(button, Number(button.dataset.badge) === index));
-    frame.parentElement.hidden = index === 22;
-    $('.rd-cards').hidden = index !== 22;
+    const memory = badges[index].dataset.memory;
+    const showCard = memory === 'creator';
+    frame.parentElement.hidden = showCard;
+    $('.rd-cards').hidden = !showCard;
     pressed(card, false);
-    if (index === 22) return;
-    const src = dir + (photos[index] || 'wall.webp');
-    if (frame.getAttribute('src') !== src) frame.src = src;
-    if (!photos[index]) frame.dataset.full = dir + 'wall-detail.png';
-    else delete frame.dataset.full;
+    if (showCard) return;
+    const src = dir + memory;
+    // Until the selected still loads, never show a different badge's photo.
+    if (frame.getAttribute('src') !== src) {
+      frame.style.visibility = 'hidden';
+      frame.src = src;
+      if (frame.complete) frame.style.visibility = '';
+    }
     frame.alt = description(index).querySelector('strong').innerText;
   }
   card.addEventListener('click', () => pressed(card, card.getAttribute('aria-pressed') !== 'true'));
@@ -94,7 +94,9 @@
       selectBadge(next);
     });
   });
-  selectBadge(23);
+  const requested = Number(new URLSearchParams(location.search).get('badge'));
+  selectBadge(Number.isInteger(requested) && requested >= 1 && requested <= badges.length
+    ? requested - 1 : badges.length - 1);
   Site.onLang(() => {
     const selected = $('.rd-icons [aria-pressed="true"]');
     frame.alt = description(badges.indexOf(selected)).querySelector('strong').innerText;

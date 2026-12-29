@@ -19,7 +19,7 @@ body[data-project="rolling-days"] main .rd-flip img {grid-area:1/1;width:100%;he
 }
 [data-project="rolling-days"] .rd-card {width:100%;min-width:0}
 [data-project="rolling-days"] .rd-card .rd-flip {min-width:0}
-.rd-achievements {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr);gap:4vw;align-items:center;max-width:1280px;margin:auto}
+.rd-achievements {scroll-margin-top:96px;display:grid;grid-template-columns:minmax(0,1.65fr) minmax(340px,1fr);gap:4vw;align-items:center;max-width:1280px;margin:auto}
 .rd-catalog {min-width:0}
 .rd-icons {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,.72vw,13px)}
 .rd-icons button {position:relative;cursor:pointer;aspect-ratio:1;min-width:0;display:grid;place-items:center;color:var(--ink);background:#183a30;border:2px solid transparent;border-radius:0;transition:background .2s,border-color .2s}
