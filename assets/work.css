@@ -64,7 +64,7 @@ html[lang=zh-CN] .row h2{font-weight:600;letter-spacing:-.01em}
 .empty{padding:14vh 0;text-align:center;color:var(--muted);font-size:18px}
 .empty b{display:block;font-size:clamp(40px,6vw,90px);color:var(--fg);letter-spacing:-.04em;margin-bottom:2vh}
 
-.item[href="case-rolling-days.html"] .cv img {padding:14% 12%;object-fit:contain}
+.item[href="case-rolling-days.html"] .cv img {width:76%}
 .item[href="case-rolling-days.html"] .cv .go {z-index:2}
 
 /* Keep both columns visible when a project title and discipline cannot fit side by side. */

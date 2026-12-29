@@ -99,3 +99,14 @@ a:hover .stage + * h3,a:hover h3{color:var(--accent);transition:color .5s}
 }
 @media (hover:none){.stage img{filter:saturate(.9) brightness(.95)}}
 @media (prefers-reduced-motion:reduce){.stage::before,.stage::after,.stage img{transition:none}}
+
+/* Match the feathered archive covers on the square Rolling Days artwork. */
+:is(.stage,.preview) img[src="img/c45/rolling-days.webp"] {
+  position:absolute;inset:0;margin:auto;height:auto;aspect-ratio:1;
+  --edge:transparent,rgba(0,0,0,.15) 1.25%,rgba(0,0,0,.85) 4%,black 5.25%,
+    black 94.75%,rgba(0,0,0,.85) 96%,rgba(0,0,0,.15) 98.75%,transparent;
+  -webkit-mask-image:linear-gradient(to right,var(--edge)),linear-gradient(to bottom,var(--edge));
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,var(--edge)),linear-gradient(to bottom,var(--edge));
+  mask-composite:intersect;
+}
