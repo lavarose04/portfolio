@@ -1,0 +1,28 @@
+.edition-link {
+  display:inline-flex; flex:none; align-items:center; justify-content:center;
+  gap:8px; min-height:36px; padding:0 14px; border:1px solid;
+  border-radius:100px; white-space:nowrap; text-decoration:none;
+  font:600 11px/1.1 "Geist","Helvetica Neue",Arial,sans-serif;
+  letter-spacing:.055em;
+}
+.edition-link svg {flex:none}
+.edition-link:focus-visible {outline:2px solid currentColor;outline-offset:4px}
+@media (prefers-reduced-motion:no-preference) {
+  .edition-link {transition:color .25s,background-color .25s,border-color .25s}
+  .edition-link svg:last-child {transition:transform .3s cubic-bezier(.22,1,.36,1)}
+  .edition-link:hover svg:last-child {transform:translate(1px,-1px)}
+}
+@media (max-width:760px) {
+  .edition-link {gap:5px;min-height:36px;padding:0 10px;font-size:10px}
+}
+@media (max-width:365px) {
+  .edition-link svg:first-child {display:none}
+}
+
+nav .edition-link {border-color:#fff6;color:#fff}
+nav .edition-link:hover {background:#fff;color:#09090a}
+nav .edition-link:focus-visible {outline-color:#fff}
+@media(max-width:1050px){nav .nav-r .status {display:none}}
+@media(max-width:900px){nav .nav-r {gap:12px}}
+@media(max-width:450px){nav .nav-r {gap:8px}}
+@media(max-width:365px){nav a.logo {font-size:16px}}

@@ -1,3 +1,4 @@
+@import url("./edition.css");
 /* Shared styles for the sub-pages (work.html, project.html). index.html keeps its own inline copy. */
 :root{--bg:#07070a;--fg:#f2efe9;--muted:#8a8780;--line:#222;--accent:#c6ff3d;--ease:cubic-bezier(.16,1,.3,1)}
 *{margin:0;padding:0;box-sizing:border-box}

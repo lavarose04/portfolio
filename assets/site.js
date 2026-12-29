@@ -9,6 +9,33 @@ const touch = matchMedia('(hover: none)').matches;
 const page = document.body.dataset.page || '';
 const ORIG = 'https://lavarose04.github.io/portfolio-orbit/';
 
+// Only point at confirmed counterparts. New or exclusive cases open the other home.
+const projectId = document.body.dataset.project ||
+  location.pathname.match(/\/case-([\w-]+)\.html$/)?.[1] ||
+  (page === 'project' ? new URLSearchParams(location.search).get('id') : null);
+const pairedProjects = new Set([
+    'fangshan-haoshi',
+    'haidian-jiwa',
+    'huangzhuang-dream',
+    'jiwa-gashapon',
+    'lost-property',
+    'poti',
+    'quanying-type',
+    'rolling-days',
+    'spring-equinox',
+    'super-jiwa',
+    'the-seventh-day',
+    'tiangou',
+    'tianshili-cod-sausage',
+    'tranquil-utopia',
+    'united-nations-candidate',
+    'xiaoshajiang-tea',
+    'zhang-chun-xia',
+    'zhang-chun-xia-poster',
+  ]);
+const worldPath = pairedProjects.has(projectId) ? 'project-' + projectId + '.html' :
+  page === 'work' ? 'work.html' : '';
+
 /* ---------- inject shared chrome ---------- */
 document.body.insertAdjacentHTML('afterbegin', `
 <div id="curtain" style="transform:translateY(0)"></div>
@@ -23,7 +50,7 @@ document.body.insertAdjacentHTML('afterbegin', `
     <li><a href="index.html#about" data-i="nAbout"><span data-t="About">About</span></a></li>
     <li><a href="index.html#contact" data-i="nContact"><span data-t="Contact">Contact</span></a></li>
   </ul>
-  <div class="nav-r"><button class="lang magnetic" id="lang" aria-label="Switch language / 切换语言"><span data-l="en">EN</span><span data-l="zh">中</span><i></i></button></div>
+  <div class="nav-r"><a class="edition-link" href="../portfolio-orbit/${worldPath}" aria-label="切换到 MY WORLD · Switch to MY WORLD"><svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.35"><circle cx="10" cy="10" r="8"/><ellipse cx="10" cy="10" rx="3.7" ry="8"/><path d="M2 10h16"/></svg>MY WORLD<svg aria-hidden="true" viewBox="0 0 12 12" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M2 10 10 2M2 2h8v8"/></svg></a><button class="lang magnetic" id="lang" aria-label="Switch language / 切换语言"><span data-l="en">EN</span><span data-l="zh">中</span><i></i></button></div>
 </nav>`);
 document.body.insertAdjacentHTML('beforeend', `
 <footer>
