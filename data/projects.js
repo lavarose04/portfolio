@@ -29,7 +29,7 @@ window.PROJECTS = [
   { id: 'united-nations-candidate', zh: '新共和国候选人', en: 'United Nations Candidate', date: '2025.09', cat: 'digital', cover: 'img/candidate.webp', page: 'case-united-nations-candidate.html',
     tags: [['游戏', 'Game'], ['像素', 'Pixel']], sum: ['紫粉色城市街道里的叙事游戏。', 'A narrative game in a violet-pink city.'] },
   { id: 'meituan-ai', zh: '美团直播 · 数字人形象', en: 'Meituan Virtual Hosts', date: '2025', cat: 'digital', internship: true, cover: 'img/meituan-ai.webp', page: 'case-meituan-ai.html',
-    tags: [['实习', 'Internship'], ['形象设计', 'Character design'], ['AIGC', 'AIGC']], sum: ['美团直播设计实习，参考 K-pop 风格设计男女数字人形象，为每位主播制作两种姿势的标准照。','A pair of K-pop inspired virtual hosts for Meituan Live, with two reference poses for each character.'] },
+    tags: [['实习', 'Internship'], ['形象设计', 'Character design'], ['AIGC', 'AIGC']], sum: ['美团直播设计实习，为两位数字人主播分别设计 Hip-Hop 街头风和甜美轻亚千禧风造型，并为每人制作两张标准照。','Hip-hop streetwear and soft Y2K styling for two Meituan Live virtual hosts, with two reference poses each.'] },
   { id: 'meituan-templates', zh: '美团直播 · 直播间模板', en: 'Meituan Live Templates', date: '2025', cat: 'digital', internship: true, cover: 'img/meituan-templates.webp', page: 'case-meituan-templates.html',
     tags: [['实习', 'Internship'], ['直播间视觉', 'Visual design'], ['UI', 'UI']], sum: ['美团直播设计实习，为不同行业的商家设计数字人直播间模板和播前准备中的模板选择界面。','Industry-specific livestream templates and a template picker for Meituan merchants.'] },
   { id: 'meituan-live', zh: '美团直播 · 点赞图标', en: 'Meituan Live Likes', date: '2025.07–08', cat: 'digital', internship: true, cover: 'img/meituan-live.webp', page: 'case-meituan-live.html',
