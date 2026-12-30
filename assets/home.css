@@ -251,3 +251,10 @@ a:hover .stage + * h3,a:hover h3{color:var(--accent);transition:color .5s}
 @media (hover:none){.stage img{filter:saturate(.9) brightness(.95)}}
 @media (prefers-reduced-motion:reduce){.stage::before,.stage::after,.stage img{transition:none}}
 .card .tag,.card .num{z-index:2}
+
+.work-actions{display:flex;align-items:center;gap:clamp(18px,2vw,35px);flex-wrap:wrap}
+.intern-link{font-size:15px;color:var(--accent);padding:14px 0}
+.intern-link:hover,.intern-link:focus-visible{text-decoration:underline;text-underline-offset:6px}
+@media(max-width:1260px){.hero .bottom{gap:2.5vw}.hero .bottom p{flex:1 1 300px}}
+@media(max-width:960px){.hero .bottom p{flex-basis:100%}}
+@media(max-width:580px){.work-actions{gap:14px}.work-actions .btn{padding:15px 16px}.work-actions a{font-size:13px}.hero .bottom{gap:20px}}

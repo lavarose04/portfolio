@@ -7,26 +7,45 @@ const catName = id => { const c = C.find(c => c.id === id); return c ? T(c.zh, c
 const idx = p => String(P.indexOf(p) + 1).padStart(2, '0');
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
+const inCategory = (p, key) => key === 'all' || (key === 'internship' ? p.internship : p.cat === key);
 function matches(p) {
-  if (type !== 'all' && p.cat !== type) return false;
+  if (!inCategory(p, type)) return false;
   if (!q) return true;
   const c = C.find(c => c.id === p.cat);
   const hay = [p.zh, p.en, p.date, c.zh, c.en, ...p.tags.flat(), ...p.sum].join(' ').toLowerCase();
   return q.toLowerCase().split(/\s+/).every(w => hay.includes(w));
 }
 function renderFilters() {
-  const all = [{ id: 'all', zh: '全部', en: 'All' }, ...C];
+  const internship = type === 'internship';
+  const head = $('.head');
+  const isNew = internship !== head.classList.contains('internship');
+  head.classList.toggle('internship', internship);
+  const label = $('.head .label');
+  const years = [...new Set(P.filter(p => p.internship).map(p => p.date.slice(0, 4)))].sort();
+  const period = years.length > 1 ? years[0] + ' — ' + years.at(-1) : years[0];
+  label.textContent = internship ? T('#作品检索 · ', 'Archive · ') + period : T(window.PAGE_ZH.lab, 'Archive · 2024 — 2026');
+  document.title = internship
+    ? T('实习项目 — 李铭玥 Lavarose', 'Internships — Li Mingyue (Lavarose)')
+    : T('作品检索 — 李铭玥 Lavarose', 'Archive — Li Mingyue (Lavarose)');
+  if (internship) $('.intern-title').innerHTML = T('实习<span class="outline">项目</span>', 'Internships');
+  if (isNew || internship) revealHeading();
+  const all = [{ id: 'all' , zh: '全部', en: 'All' }, { id: 'internship', zh: '实习项目', en: 'Internships' }, ...C];
   $('#filters').innerHTML = all.map(c => {
-    const n = c.id === 'all' ? P.length : P.filter(p => p.cat === c.id).length;
+    const n = P.filter(p => inCategory(p, c.id)).length;
     return `<button class="chip ${type === c.id ? 'on' : ''}" data-t="${c.id}">${T(c.zh, c.en)}<sup>${n}</sup></button>`;
   }).join('');
+  const filters = $('#filters'), selected = filters.querySelector('.on');
+  if (selected && filters.scrollWidth > filters.clientWidth) {
+    filters.scrollLeft += Math.min(0, selected.getBoundingClientRect().left - filters.getBoundingClientRect().left)
+      + Math.max(0, selected.getBoundingClientRect().right - filters.getBoundingClientRect().right);
+  }
   $('#q').placeholder = T('搜索项目、年份、标签…', 'Search projects, years, tags…');
   $$('.view button').forEach(b => b.classList.toggle('on', b.dataset.v === view));
 }
 const CV = p => p.c45 || p.cover.replace('img/', 'img/c45/').replace('.svg', '.webp');
 function card(p) {
   return `<a class="item reveal" href="${p.page || 'project.html?id=' + p.id}">
-    <div class="cv stage"><img src="${CV(p)}" alt="${esc(T(p.zh, p.en))}" loading="lazy">
+    <div class="cv stage"><img src="${CV(p)}" alt="${esc(T(p.zh, p.en))}" loading="lazy">${meituanCover(p.id)}
       <div class="no">${idx(p)}</div><div class="go">↗</div></div>
     <div class="mt"><div><h2>${T(p.zh, p.en)}</h2><span class="tg">${p.tags.map(t => T(t[0], t[1])).join(' · ')}</span></div><small>${p.date}<br>${catName(p.cat)}</small></div></a>`;
 }
@@ -92,7 +111,11 @@ results.addEventListener('pointerover', event => {
   }
   const project = P.find(project => project.id === row.dataset.id);
   const image = CV(project);
-  if (previewImage.getAttribute('src') !== image) previewImage.src = image;
+  if (previewImage.getAttribute('src') !== image) {
+    previewImage.src = image;
+    preview.querySelector('.mt-art')?.remove();
+    preview.insertAdjacentHTML('beforeend', meituanCover(project.id));
+  }
   if (!preview.classList.contains('on')) {
     previewX = targetX = event.clientX;
     previewY = targetY = event.clientY;
@@ -109,6 +132,11 @@ results.addEventListener('pointermove', event => {
 });
 results.addEventListener('pointerleave', closePreview);
 
-Site.onLang(() => { renderFilters(); render(false); const h = $('.head h1 .line'); Site.split(h); Site.animate(h, 200); document.title = T('作品检索 — 李铭玥 Lavarose', 'Archive — Li Mingyue (Lavarose)'); });
+function revealHeading() {
+  const h = $(type === 'internship' ? '.intern-title' : '.head h1 [data-i="h1"]');
+  Site.split(h);
+  Site.animate(h, 200);
+}
+Site.onLang(() => { renderFilters(); render(false); if(type !== 'internship') revealHeading(); });
 Site.start();
 })();

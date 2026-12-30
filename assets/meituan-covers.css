@@ -1,0 +1,56 @@
+/* The same masks are used on the two cover layers and the four reference poses. */
+:is(.mt-art,.review-gallery) img[src$="/host-m.webp"]{--cut:url(../media/details/meituan/host-m-mask.svg)}
+:is(.mt-art,.review-gallery) img[src$="/host-m2.webp"]{--cut:url(../media/details/meituan/host-m2-mask.svg)}
+:is(.mt-art,.review-gallery) img[src$="/host-f.webp"]{--cut:url(../media/details/meituan/host-f-mask.svg)}
+:is(.mt-art,.review-gallery) img[src$="/host-f2.webp"]{--cut:url(../media/details/meituan/host-f2-mask.svg)}
+.mt-art.meituan-ai img,.review-gallery img[data-zoom="poses"]{-webkit-mask:var(--cut) center / 100% 100% no-repeat;mask:var(--cut) center / 100% 100% no-repeat}
+.stage:has(>.mt-art)>img,.preview:has(>.mt-art)>img{visibility:hidden}
+.mt-art{position:absolute;inset:0;display:block;z-index:1;pointer-events:none;transition:filter .6s,transform .75s var(--ease)}
+.item .mt-art{filter:saturate(.7) brightness(.88)}
+:is(.stage,.preview) .mt-art img.mt-part{
+ position:absolute;inset:auto;top:var(--y);left:var(--x);width:var(--w);height:auto;max-width:none;
+ margin:0;transform:translate(-50%,-50%) rotate(var(--r));filter:none;
+ transition:top .72s var(--ease),left .72s var(--ease),transform .72s var(--ease);transition-delay:var(--lag)
+}
+body[data-project] main .mt-art img.mt-part,.mt-art img.mt-part{border-radius:0}
+body[data-project] main .mt-art.meituan-templates img.mt-part,.mt-art.meituan-templates img.mt-part{border-radius:7% / 4%;box-shadow:0 4px 16px #0004}
+body[data-project] main .case-cover-mask.mk:has(.mt-art){overflow:visible}
+body[data-project] main .case-cover-mask.mk.in:has(.mt-art){clip-path:inset(-12%)}
+.item[href^="case-meituan-"] .cv :is(.go,.no){z-index:2}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .item:hover span.mt-art,.case-cover:hover span.mt-art,.item:focus-visible span.mt-art,.preview.on .mt-art{
+   transform:translate(calc(var(--dx,0px)*-.17),calc(var(--dy,0px)*-.17));
+   filter:saturate(1.04) brightness(1.03) drop-shadow(0 12px 14px #0004)
+ }
+ :is(.item:hover,.case-cover:hover,.item:focus-visible) span.mt-art img.mt-part,.preview.on .mt-art img.mt-part{
+   left:var(--xx);top:var(--yy);transform:translate(-50%,-50%) rotate(var(--rr))
+ }
+ .preview.on .mt-art.meituan-live img.mt-part:first-child{
+   transform:translate(-50%,-50%) rotate(var(--rr)) scale(.9)
+ }
+}
+@media(hover:none){.item .mt-art{filter:none}}
+/* Constrain the transparent padding and the halo so they never widen the page. */
+body[data-project^="meituan-"] main,.results:has(.mt-art){overflow-x:clip}
+.mt-art{overflow:clip}
+.mt-art.meituan-templates{overflow:visible}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ :is(.item:hover,.case-cover:hover,.item:focus-visible,.preview.on) .mt-art.meituan-templates img.mt-part:not(:last-child){transform:translate(-50%,-50%) rotate(var(--rr)) scale(.87)}
+}
+/* Keep the icon change visible underneath the site's pointer. */
+body:has(.item[href^="case-meituan-"] .cv:hover,.mt-like:hover,.mt-screen:hover,.mt-wall:hover,.mt-themes:hover) .cursor.hover{
+ width:36px;height:36px;margin:-18px 0 0 -18px;background:transparent
+}
+
+/* Keep icon anchors fixed. Only transforms change during the live cover's spring. */
+.stage:has(>mt-like-cover.meituan-live)::before{transition:none;transform:var(--like-disc,translate(-50%,-50%) scale(0))}
+.stage:has(>mt-like-cover.meituan-live)>img{transition:none;transform:none;filter:none}
+.stage mt-like-cover.mt-art{transition:filter .24s ease-out}
+.stage mt-like-cover.mt-art img.mt-part{transition:none;transform:translate3d(-50%,-50%,0) rotate(var(--r))}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .item:is(:hover,:focus-visible) mt-like-cover.mt-art{filter:saturate(1) brightness(1)}
+}
+/* Maintain the cursor's resting geometry over the live artwork. */
+body:has(.item[href="case-meituan-live.html"] .cv:hover) .cursor.hover{
+ width:40px;height:40px;margin:-20px 0 0 -20px;background:transparent
+}
